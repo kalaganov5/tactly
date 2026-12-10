@@ -27,6 +27,7 @@ class Tactly_Admin {
 	public static function init() {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
 		add_action( 'admin_init', array( __CLASS__, 'register' ) );
+		add_action( 'admin_init', array( __CLASS__, 'privacy_policy' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'assets' ) );
 		add_action( 'wp_ajax_tactly_preview', array( __CLASS__, 'ajax_preview' ) );
 		add_action( 'admin_post_tactly_gtm', array( __CLASS__, 'download_gtm' ) );
@@ -45,6 +46,29 @@ class Tactly_Admin {
 			self::PAGE,
 			array( __CLASS__, 'render' )
 		);
+	}
+
+	/**
+	 * Suggested text for the site privacy policy (Settings → Privacy).
+	 */
+	public static function privacy_policy() {
+		if ( ! function_exists( 'wp_add_privacy_policy_content' ) ) {
+			return;
+		}
+
+		$paragraphs = array(
+			__( 'This site shows a contact widget (Tactly Contact Button) with links to our messengers and social profiles.', 'tactly' ),
+			__( 'The widget does not use cookies and does not collect personal data. To remember whether you folded or hid the widget, it stores a small technical record in your browser (localStorage and sessionStorage); it is never sent to our server.', 'tactly' ),
+			__( 'When you click a messenger or social network button, you leave this site and the chosen service (for example Telegram, WhatsApp or Facebook) processes your data under its own privacy policy.', 'tactly' ),
+			__( 'If this site uses web analytics, the widget reports anonymous interaction events (for example which channel was clicked) to the analytics tools described elsewhere in this policy. Account names, phone numbers and email addresses are never sent.', 'tactly' ),
+		);
+
+		$content = '<p><strong class="privacy-policy-tutorial">' . esc_html__( 'Suggested text:', 'tactly' ) . ' </strong>' . esc_html( array_shift( $paragraphs ) ) . '</p>';
+		foreach ( $paragraphs as $paragraph ) {
+			$content .= '<p>' . esc_html( $paragraph ) . '</p>';
+		}
+
+		wp_add_privacy_policy_content( 'Tactly Contact Button', wp_kses_post( $content ) );
 	}
 
 	/**
@@ -651,7 +675,11 @@ class Tactly_Admin {
 								<span class="tactly-help"><?php esc_html_e( 'needed only for direct sending; the Metrica counter itself must be on the site', 'tactly' ); ?></span>
 							</p>
 							<?php
-							self::toggle( $s, 'legacy_events', __( 'Duplicate old iec_* events', 'tactly' ), __( 'For GTM containers with triggers of the old widget: iec_show, iec_click, iec_error_setting.', 'tactly' ) );
+							self::toggle( $s, 'ga4_gtag', __( 'Also send events to Google Analytics 4 with gtag()', 'tactly' ), __( 'For sites where GA4 is installed without GTM, for example with Site Kit. Chat clicks also send tactly_lead: mark it as a key event in GA4. Do not turn on if GA4 tags for Tactly are set up in GTM: events will be counted twice.', 'tactly' ) );
+							// Kept only for sites that already use it: event names of an older widget.
+							if ( ! empty( $s['legacy_events'] ) ) {
+								self::toggle( $s, 'legacy_events', __( 'Duplicate old iec_* events', 'tactly' ), __( 'For GTM containers with triggers of the old widget: iec_show, iec_click, iec_error_setting.', 'tactly' ) );
+							}
 							self::toggle( $s, 'debug', __( 'Debug mode (events in the browser console)', 'tactly' ), __( 'Also available on any page with ?tactly_debug=1.', 'tactly' ) );
 							?>
 							<div class="tactly-events">

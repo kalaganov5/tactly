@@ -4,7 +4,7 @@ Tags: contact button, whatsapp, telegram, messenger, instagram
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.1.0
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -23,10 +23,10 @@ The widget is polite:
 
 Features:
 
-* Chat channels: Instagram Direct, Facebook Messenger, Telegram, WhatsApp, VK messages, phone, email. Profile links: Instagram, Facebook, Telegram channel, VK, YouTube, TikTok, any custom link. Add a service twice, reorder by drag and drop, switch off without deleting.
-* Any number of languages. The language is picked by the visitor browser, by the page (Polylang, WPML or `<html lang>`), rotated with a smooth fade, or fixed.
+* Chat channels: Instagram Direct, Facebook Messenger, Telegram, WhatsApp, Viber, Signal, LINE, VK messages, phone, SMS, email. Profile links: Instagram, Facebook, Telegram channel, VK, YouTube, TikTok, X, LinkedIn, any custom link. Add a service twice, reorder by drag and drop, switch off without deleting.
+* Any number of languages, English and Russian out of the box. The language is picked by the visitor browser, by the page (Polylang, WPML or `<html lang>`), rotated with a smooth fade, or fixed. Ready texts and widget strings in English, Russian, German, Spanish, French, Italian, Portuguese, Polish, Ukrainian, Turkish, Dutch, Japanese and Chinese; right-to-left languages are supported.
 * Display rules: hide on pages, show only on pages, quiet mode on pages (URL masks with `*`), desktop / phone switches, a per-page checkbox in the editor, and the `tactly_show` filter.
-* Analytics: events in `dataLayer` for Google Tag Manager, optional direct goals in Yandex Metrica, a GTM container file to import, debug mode.
+* Analytics: events in `dataLayer` for Google Tag Manager, optional direct sending to Google Analytics 4 (gtag) and Yandex Metrica, a GTM container file to import, debug mode.
 * Isolated: Shadow DOM, `:host { all: initial }`, px units only, no global CSS. Themes and page builders do not change how the widget looks.
 * Light: one deferred script, no jQuery, no external requests, about 13 KB gzipped.
 * Live preview on the settings page, for desktop and phone, in every language.
@@ -35,7 +35,7 @@ No personal data and no cookies: the browser stores only whether the widget was 
 
 = Privacy and external services =
 
-The plugin makes no requests to external servers and loads no third-party scripts. Channel buttons are plain links to the services you add (for example t.me or wa.me); they open only when a visitor clicks them. Analytics events are pushed to the `dataLayer` already on your page; Yandex Metrica goals are sent only if you turn them on and your site already runs a Metrica counter.
+The plugin makes no requests to external servers and loads no third-party scripts. Channel buttons are plain links to the services you add (for example t.me or wa.me); they open only when a visitor clicks them. Analytics events are pushed to the `dataLayer` already on your page. Google Analytics 4 events and Yandex Metrica goals are sent only if you turn them on, and only through the GA4 tag or Metrica counter your site already runs.
 
 = Source code =
 
@@ -84,7 +84,7 @@ The `tactly:ready` event fires on `document` when the widget is mounted. Example
 * Languages and texts: language mode, rotation interval (5–15 s), per language: pill lines (up to 30 characters), panel title and subtitle, caption under chat buttons, title above profiles.
 * Look and behaviour: color (with a contrast warning), site font, offsets for desktop and phone, show delay, icon interval (1–6 s), fold after (0 = never), pulse.
 * Hiding and where to show: “Hide widget” link and grip, menu items, how long the edge tab is remembered, URL masks, desktop / phone.
-* Analytics: dataLayer / dataLayer and Metrica / Metrica only, counter number, old `iec_*` events, debug mode, GTM import file.
+* Analytics: dataLayer / dataLayer and Metrica / Metrica only, counter number, Google Analytics 4 via gtag, debug mode, GTM import file.
 
 == Hooks ==
 
@@ -92,10 +92,21 @@ The `tactly:ready` event fires on `document` when the widget is mounted. Example
 * `tactly_config` (array $config, array $settings, string $mode): front-end config.
 * `tactly_channel_catalog` (array $catalog): add or change services.
 * `tactly_language_catalog` (array $catalog): languages offered in the admin.
+* `tactly_default_languages` (array $codes): widget languages of a fresh install, primary first (default: English and Russian).
 * `tactly_ui_strings` (array $strings, string $code): service strings of a language.
 * `tactly_post_types` (array $types): post types with the “Hide the widget” checkbox.
 
 == Changelog ==
+
+= 1.1.0 =
+* Google Analytics 4 without GTM: optional direct sending with gtag(), plus tactly_lead for chat clicks.
+* New channels: Viber, Signal, LINE, SMS, X and LinkedIn.
+* Widget strings and ready texts in Spanish, French, Italian, Portuguese, Polish, Ukrainian, Turkish, Dutch, Japanese and Chinese.
+* Right-to-left languages (Arabic, Hebrew, Persian, Urdu) are aligned to the right.
+* New installs start with English and Russian; `tactly_default_languages` filter.
+* Suggested text for the site privacy policy (Settings → Privacy).
+* GTM container: tags and triggers named in English.
+* The old iec_* events switch is shown only on sites that already use it.
 
 = 1.0.2 =
 * Plugin renamed to “Tactly Contact Button” for the WordPress.org directory; tested up to WordPress 7.2.

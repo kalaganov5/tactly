@@ -1,5 +1,5 @@
 /*!
- * Tactly 1.0.2: a tactful contact button.
+ * Tactly 1.1.0: a tactful contact button.
  * (c) Vladimir Kalaganov, https://kalaganov5.com/ · MIT License
  *
  * One file, no dependencies. Custom element <tactly-widget> with Shadow DOM.
@@ -33,6 +33,9 @@
 		'.t.is-shown{display:block}',
 		'button,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-decoration:none;text-align:inherit;-webkit-appearance:none;appearance:none;outline:none;box-shadow:none;min-width:0;min-height:0;width:auto;height:auto;letter-spacing:normal;text-transform:none;line-height:inherit;border-radius:0}',
 		'svg{display:block;flex:none;overflow:visible;fill-rule:nonzero;max-width:none}',
+		// Right-to-left languages: every text node has dir=auto, so align it to its own start.
+		'[dir=auto]{text-align:start}',
+		'.is-rtl .rn,.is-rtl .rs,.is-rtl .sl,.is-rtl .fl{text-align:right}',
 		'button:focus-visible,a:focus-visible{outline:3px solid var(--tactly-focus);outline-offset:2px}',
 		'.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}',
 
@@ -255,6 +258,9 @@
 		return d.getTime();
 	}
 
+	// Languages written right to left.
+	var RTL = /^(ar|he|fa|ur|yi|ps|sd|ug|dv|ckb)$/;
+
 	function isLinkTarget( href ) {
 		return /^https?:/i.test( href );
 	}
@@ -459,6 +465,21 @@
 				}
 			}
 		}
+		if ( a.gtag ) {
+			if ( typeof window.gtag === 'function' ) {
+				var ga = {};
+				Object.keys( data ).forEach( function ( k ) {
+					ga[ k === 'version' ? 'tactly_version' : k ] = data[ k ];
+				} );
+				window.gtag( 'event', event, ga );
+				if ( event === 'tactly_click' && data.channel_type === 'chat' ) {
+					window.gtag( 'event', 'tactly_lead', { channel: data.channel, place: data.place, lang: data.lang, device: data.device } );
+				}
+			} else if ( this.debug ) {
+				// eslint-disable-next-line no-console
+				console.warn( '[Tactly] gtag() is not on the page, GA4 event not sent:', event );
+			}
+		}
 		if ( a.target !== 'datalayer' && a.metrika ) {
 			var goals = [];
 			if ( event === 'tactly_click' && data.channel_type === 'chat' ) {
@@ -659,7 +680,7 @@
 
 			if ( this.menuItems.length ) {
 				var hl = h( 'button', 'hl', { type: 'button', 'aria-haspopup': 'menu', 'aria-expanded': 'false' } );
-				this.hlText = h( 'span' );
+				this.hlText = h( 'span', '', { dir: 'auto' } );
 				hl.appendChild( this.hlText );
 				hl.appendChild( svg( SVG_CHEVRON ) );
 				pb.appendChild( hl );
@@ -671,7 +692,7 @@
 				var mw = h( 'div', 'mw' );
 				var menu = h( 'div', 'menu', { role: 'menu' } );
 				this.menuButtons = this.menuItems.map( function ( item ) {
-					var b = h( 'button', 'mi', { type: 'button', role: 'menuitem', tabindex: '-1' } );
+					var b = h( 'button', 'mi', { type: 'button', role: 'menuitem', tabindex: '-1', dir: 'auto' } );
 					self.on( b, 'click', function ( e ) {
 						if ( item[ 0 ] === 'tab' ) {
 							self.toTab( 'menu', e.detail === 0 );
@@ -701,7 +722,7 @@
 				var a = h( 'a', 'fi', { tabindex: '-1' } );
 				self.linkAttrs( a, c );
 				a.style.setProperty( 'transition-delay', ( ( fanList.length - 1 - i ) * 0.05 ) + 's' );
-				var label = h( 'span', 'fl' );
+				var label = h( 'span', 'fl', { dir: 'auto' } );
 				var ic = h( 'span', 'fc' );
 				setBg( ic, c.bg );
 				ic.appendChild( self.icon( c.icon ) );
@@ -916,6 +937,7 @@
 		} );
 
 		this.t.setAttribute( 'lang', L.code );
+		this.t.classList.toggle( 'is-rtl', RTL.test( L.code ) );
 
 		if ( this.direct ) {
 			var c = this.chats[ 0 ];
@@ -1450,7 +1472,7 @@
 	}
 
 	var api = {
-		version: '1.0.2',
+		version: '1.1.0',
 		hide: function () {
 			if ( instance ) {
 				instance.s.apiHidden = true;

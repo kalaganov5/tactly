@@ -147,6 +147,32 @@ const T = {
 	'Preview language': [ 'Язык предпросмотра', 'Sprache der Vorschau' ],
 	'Widget preview': [ 'Предпросмотр виджета', 'Vorschau des Widgets' ],
 	'Quiet mode': [ 'Тихий режим', 'Ruhemodus' ],
+	'Also send events to Google Analytics 4 with gtag()': [ 'Также отправлять события в Google Analytics 4 через gtag()', 'Ereignisse zusätzlich mit gtag() an Google Analytics 4 senden' ],
+	'For sites where GA4 is installed without GTM, for example with Site Kit. Chat clicks also send tactly_lead: mark it as a key event in GA4. Do not turn on if GA4 tags for Tactly are set up in GTM: events will be counted twice.': [
+		'Для сайтов, где GA4 подключён без GTM, например через Site Kit. Клик по переписке также отправляет tactly_lead: отметьте его в GA4 как ключевое событие. Не включайте, если теги GA4 для Tactly настроены в GTM: события посчитаются дважды.',
+		'Für Websites, auf denen GA4 ohne GTM eingebunden ist, zum Beispiel mit Site Kit. Klicks auf Chats senden zusätzlich tactly_lead: Markieren Sie es in GA4 als Schlüsselereignis. Nicht aktivieren, wenn GA4-Tags für Tactly in GTM eingerichtet sind: Ereignisse würden doppelt gezählt.',
+	],
+	'Email': [ 'Email', 'E-Mail' ],
+	'SMS': [ 'SMS', 'SMS' ],
+	'Suggested text:': [ 'Предлагаемый текст:', 'Textvorschlag:' ],
+	'This site shows a contact widget (Tactly Contact Button) with links to our messengers and social profiles.': [
+		'На сайте работает виджет связи (Tactly Contact Button) со ссылками на наши мессенджеры и страницы в соцсетях.',
+		'Diese Website zeigt ein Kontakt-Widget (Tactly Contact Button) mit Links zu unseren Messengern und Social-Media-Profilen.',
+	],
+	'The widget does not use cookies and does not collect personal data. To remember whether you folded or hid the widget, it stores a small technical record in your browser (localStorage and sessionStorage); it is never sent to our server.': [
+		'Виджет не использует cookie и не собирает персональные данные. Чтобы помнить, свернули ли вы виджет или скрыли его, он хранит небольшую техническую запись в вашем браузере (localStorage и sessionStorage); она никогда не отправляется на наш сервер.',
+		'Das Widget verwendet keine Cookies und erhebt keine personenbezogenen Daten. Um sich zu merken, ob Sie das Widget eingeklappt oder ausgeblendet haben, speichert es einen kleinen technischen Eintrag in Ihrem Browser (localStorage und sessionStorage); er wird nie an unseren Server gesendet.',
+	],
+	'When you click a messenger or social network button, you leave this site and the chosen service (for example Telegram, WhatsApp or Facebook) processes your data under its own privacy policy.': [
+		'Когда вы нажимаете кнопку мессенджера или соцсети, вы уходите с сайта, и выбранный сервис (например, Telegram, WhatsApp или Facebook) обрабатывает ваши данные по своей политике конфиденциальности.',
+		'Wenn Sie auf die Schaltfläche eines Messengers oder sozialen Netzwerks klicken, verlassen Sie diese Website, und der gewählte Dienst (zum Beispiel Telegram, WhatsApp oder Facebook) verarbeitet Ihre Daten gemäß seiner eigenen Datenschutzerklärung.',
+	],
+	'If this site uses web analytics, the widget reports anonymous interaction events (for example which channel was clicked) to the analytics tools described elsewhere in this policy. Account names, phone numbers and email addresses are never sent.': [
+		'Если на сайте используется веб-аналитика, виджет передаёт анонимные события взаимодействия (например, по какому каналу кликнули) в инструменты аналитики, описанные в других разделах этой политики. Имена аккаунтов, номера телефонов и адреса почты никогда не передаются.',
+		'Wenn diese Website Webanalyse nutzt, meldet das Widget anonyme Interaktionsereignisse (zum Beispiel, welcher Kanal angeklickt wurde) an die an anderer Stelle dieser Erklärung beschriebenen Analysewerkzeuge. Kontonamen, Telefonnummern und E-Mail-Adressen werden nie übermittelt.',
+	],
+	'in/name or company/name': [ 'in/имя или company/название', 'in/name oder company/name' ],
+	'official account ID without @': [ 'ID официального аккаунта без @', 'ID des offiziellen Kontos ohne @' ],
 	'Changes right away as you edit; reaches the site after “Save Changes”.': [ 'Меняется сразу при правке полей, на сайт попадает после «Сохранить изменения».', 'Ändert sich sofort beim Bearbeiten; auf der Website nach „Änderungen speichern“.' ],
 	'About the plugin': [ 'О плагине', 'Über das Plugin' ],
 	'Contact, with tact': [ 'Связь без навязчивости', 'Kontakt mit Taktgefühl' ],
@@ -237,7 +263,7 @@ const missing = new Set();
 
 for ( const loc of LOCALES ) {
 	let out = `# Tactly ${ loc.team } translation.\n# This file is distributed under the MIT License.\nmsgid ""\nmsgstr ""\n` +
-		`"Project-Id-Version: Tactly 1.0.0\\n"\n"Language: ${ loc.locale }\\n"\n"MIME-Version: 1.0\\n"\n` +
+		`"Project-Id-Version: Tactly 1.1.0\\n"\n"Language: ${ loc.locale }\\n"\n"MIME-Version: 1.0\\n"\n` +
 		`"Content-Type: text/plain; charset=UTF-8\\n"\n"Content-Transfer-Encoding: 8bit\\n"\n"Plural-Forms: ${ loc.plural }\\n"\n"X-Domain: tactly\\n"\n\n`;
 	for ( const e of entries ) {
 		if ( e.msgid === '' ) {

@@ -2,7 +2,7 @@
 # This file is distributed under the MIT License.
 msgid ""
 msgstr ""
-"Project-Id-Version: Tactly 1.0.0\n"
+"Project-Id-Version: Tactly 1.1.0\n"
 "Language: ru_RU\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -10,625 +10,671 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Domain: tactly\n"
 
-#: includes/class-tactly-admin.php:42 includes/class-tactly-admin.php:43
-#: includes/class-tactly-admin.php:448 includes/class-tactly-meta.php:86
-#: includes/class-tactly-meta.php:101
-msgid "Tactly"
-msgstr "Tactly"
+#. translators: 1: channel name, 2: value, 3: expected input.
+#: includes/class-tactly-settings.php:323
+msgid "%1$s: “%2$s” does not look right, expected %3$s. The channel is saved, please check it."
+msgstr "%1$s: «%2$s» не похоже на верное значение, нужно %3$s. Канал сохранён, проверьте его."
 
-#: includes/class-tactly-admin.php:89
-msgid "Settings"
-msgstr "Настройки"
-
-#: includes/class-tactly-admin.php:103
-msgid "Developer site"
-msgstr "Сайт разработчика"
-
-#: includes/class-tactly-admin.php:147
-msgid "Reset all Tactly settings to defaults?"
-msgstr "Сбросить все настройки Tactly к стандартным?"
-
-#. translators: %s: language name.
-#: includes/class-tactly-admin.php:149
-msgid "Remove the language “%s” and its texts?"
-msgstr "Удалить язык «%s» и его тексты?"
-
-#: includes/class-tactly-admin.php:150 includes/class-tactly-admin.php:527
-msgid "primary"
-msgstr "основной"
-
-#: includes/class-tactly-admin.php:151
-msgid "Copied"
-msgstr "Скопировано"
-
-#. translators: %s: contrast ratio, e.g. 3.2.
-#: includes/class-tactly-admin.php:153
-msgid "White text on this color has a contrast of %s:1, below 4.5:1. Choose a darker color so the text stays readable."
-msgstr "Контраст белого текста на этом цвете %s:1, меньше 4,5:1. Выберите цвет темнее, чтобы текст читался."
-
-#: includes/class-tactly-admin.php:154 includes/class-tactly-admin.php:456
-msgid "Fill in at least one channel: without channels the widget is not shown."
-msgstr "Заполните хотя бы один канал: без каналов виджет не показывается."
-
-#: includes/class-tactly-admin.php:155
-msgid "Preview could not be updated."
-msgstr "Не удалось обновить предпросмотр."
-
-#: includes/class-tactly-admin.php:156
-msgid "Your website"
-msgstr "Ваш сайт"
-
-#: includes/class-tactly-admin.php:185
-msgid "Sorry, you are not allowed to do that."
-msgstr "У вас нет прав на это действие."
-
-#: includes/class-tactly-admin.php:193
-msgid "The GTM file is missing."
-msgstr "Файл для GTM не найден."
-
-#: includes/class-tactly-admin.php:313 includes/class-tactly-admin.php:484
-msgid "Chat"
-msgstr "Переписка"
-
-#: includes/class-tactly-admin.php:313
-msgid "Profile"
-msgstr "Профиль"
-
-#: includes/class-tactly-admin.php:320
-msgid "Drag to reorder or use the arrow keys"
-msgstr "Перетащите или нажимайте стрелки, чтобы поменять порядок"
-
-#. translators: %s: channel name.
-#: includes/class-tactly-admin.php:320
-msgid "Move %s: arrow up or down"
-msgstr "Переместить %s: стрелка вверх или вниз"
-
-#: includes/class-tactly-admin.php:338
-msgid "Name"
-msgstr "Название"
-
-#: includes/class-tactly-admin.php:338
-msgid "Button name (optional)"
-msgstr "Название кнопки (необязательно)"
-
-#: includes/class-tactly-admin.php:338
-msgid "Button name"
-msgstr "Название кнопки"
-
-#: includes/class-tactly-admin.php:340
-msgid "Icon"
-msgstr "Иконка"
-
-#. translators: %s: expected input, e.g. "account name without @".
-#: includes/class-tactly-admin.php:350
-msgid "Check the value: expected %s."
-msgstr "Проверьте значение: нужно %s."
-
-#: includes/class-tactly-admin.php:357 includes/class-tactly-admin.php:360
-msgid "Enabled"
-msgstr "Включён"
-
-#. translators: %s: channel name.
-#: includes/class-tactly-admin.php:362
-msgid "Remove %s"
-msgstr "Удалить %s"
-
-#: includes/class-tactly-admin.php:378
-msgid "Pill, line 1"
-msgstr "Плашка, строка 1"
-
-#: includes/class-tactly-admin.php:379
-msgid "Pill, line 2"
-msgstr "Плашка, строка 2"
-
-#: includes/class-tactly-admin.php:380
-msgid "Panel title"
-msgstr "Заголовок панели"
-
-#: includes/class-tactly-admin.php:381
-msgid "Panel subtitle"
-msgstr "Подзаголовок панели"
-
-#: includes/class-tactly-admin.php:382
-msgid "Caption under a chat button"
-msgstr "Подпись под кнопкой канала"
-
-#: includes/class-tactly-admin.php:383
-msgid "Title above profiles"
-msgstr "Заголовок над профилями"
-
-#: includes/class-tactly-admin.php:404
-msgid "Make primary"
-msgstr "Сделать основным"
-
-#: includes/class-tactly-admin.php:405
-msgid "Remove language"
-msgstr "Удалить язык"
-
-#: includes/class-tactly-admin.php:448
-msgid "a contact button that does not get in the way"
-msgstr "кнопка связи, которая не мешает"
-
-#: includes/class-tactly-admin.php:450
-msgid "Reset to defaults"
-msgstr "Сбросить к стандартным"
-
-#: includes/class-tactly-admin.php:451 includes/class-tactly-admin.php:675
-msgid "Save Changes"
-msgstr "Сохранить изменения"
-
-#: includes/class-tactly-admin.php:463
-msgid "1. General"
-msgstr "1. Основное"
-
-#: includes/class-tactly-admin.php:465
-msgid "Widget is on"
-msgstr "Виджет включён"
-
-#: includes/class-tactly-admin.php:466
-msgid "Show to administrators only (test mode)"
-msgstr "Показывать только администратору (тест)"
-
-#: includes/class-tactly-admin.php:466
-msgid "Visitors do not see the widget while you set it up."
-msgstr "Посетители не видят виджет, пока вы его настраиваете."
-
-#: includes/class-tactly-admin.php:471
-msgid "2. Channels"
-msgstr "2. Каналы связи"
-
-#: includes/class-tactly-admin.php:472
-msgid "A chat channel opens a conversation with you: it is a button in the panel and rotates in the circle. A profile opens a page, profile or channel: profiles are a row of icons at the bottom of the panel. Drag ⋮⋮ to reorder."
-msgstr "Переписка открывает чат с вами: такие каналы стоят кнопками в панели и меняются в кружке. Профиль ведёт на страницу, профиль или канал: такие ссылки стоят рядом значков внизу панели «Мы в соцсетях». Порядок меняется перетаскиванием за ⋮⋮."
-
-#: includes/class-tactly-admin.php:481
-msgid "Add a channel"
-msgstr "Добавить канал"
-
-#: includes/class-tactly-admin.php:483
+#: includes/class-tactly-admin.php:503
 msgid "+ Add a channel"
 msgstr "+ Добавить канал"
 
-#: includes/class-tactly-admin.php:491
-msgid "Profile, page, channel"
-msgstr "Профиль, страница, канал"
-
-#: includes/class-tactly-admin.php:503
-msgid "3. Languages and texts"
-msgstr "3. Языки и тексты"
-
-#: includes/class-tactly-admin.php:504
-msgid "Which language to show"
-msgstr "Какой язык показывать"
-
-#: includes/class-tactly-admin.php:510
-msgid "Visitor language"
-msgstr "По языку посетителя"
-
-#: includes/class-tactly-admin.php:510
-msgid "from the browser settings"
-msgstr "по настройкам браузера"
-
-#: includes/class-tactly-admin.php:511
-msgid "Page language"
-msgstr "Как у страницы"
-
-#: includes/class-tactly-admin.php:511
-msgid "Polylang, WPML or <html lang>"
-msgstr "Polylang, WPML или <html lang>"
-
-#: includes/class-tactly-admin.php:512
-msgid "All languages in turn"
-msgstr "Все языки по очереди"
-
-#: includes/class-tactly-admin.php:512
-msgid "the pill text changes smoothly"
-msgstr "текст плашки плавно сменяется"
-
-#: includes/class-tactly-admin.php:513
-msgid "Always the primary language"
-msgstr "Всегда основной язык"
-
-#: includes/class-tactly-admin.php:518
-msgid "Change language every"
-msgstr "Смена языка раз в"
-
-#: includes/class-tactly-admin.php:519
-msgid "s, through all languages below"
-msgstr "с, по кругу все языки из списка ниже"
-
-#: includes/class-tactly-admin.php:523
-msgid "Languages"
-msgstr "Языки"
-
-#: includes/class-tactly-admin.php:531
-msgid "Add a language"
-msgstr "Добавить язык"
-
-#: includes/class-tactly-admin.php:533
+#: includes/class-tactly-admin.php:553
 msgid "+ Add a language"
 msgstr "+ Добавить язык"
 
-#: includes/class-tactly-admin.php:547
-msgid "An empty field takes the text of the primary language. The primary language is shown when the visitor language is not in the list."
-msgstr "Пустое поле берёт текст основного языка. Основной язык показывается, если языка посетителя нет в списке."
+#: includes/class-tactly-admin.php:483
+msgid "1. General"
+msgstr "1. Основное"
 
-#: includes/class-tactly-admin.php:551
+#: includes/class-tactly-admin.php:491
+msgid "2. Channels"
+msgstr "2. Каналы связи"
+
+#: includes/class-tactly-admin.php:523
+msgid "3. Languages and texts"
+msgstr "3. Языки и тексты"
+
+#: includes/class-tactly-admin.php:571
 msgid "4. Look and behaviour"
 msgstr "4. Вид и поведение"
 
-#: includes/class-tactly-admin.php:554 includes/class-tactly-admin.php:557
-msgid "Widget color"
-msgstr "Цвет виджета"
-
-#: includes/class-tactly-admin.php:564
-msgid "Font"
-msgstr "Шрифт"
-
-#: includes/class-tactly-admin.php:565
-msgid "Use the site font"
-msgstr "Шрифт как у сайта"
-
-#: includes/class-tactly-admin.php:565
-msgid "Only the font family is taken from the site, sizes stay the same."
-msgstr "С сайта берётся только гарнитура, размеры остаются свои."
-
-#: includes/class-tactly-admin.php:568
-msgid "Offset bottom / right, desktop"
-msgstr "Отступ снизу / справа, ПК"
-
-#: includes/class-tactly-admin.php:574
-msgid "Offset bottom / right, phone"
-msgstr "Отступ снизу / справа, телефон"
-
-#: includes/class-tactly-admin.php:580
-msgid "Show after page load in"
-msgstr "Задержка показа после загрузки"
-
-#: includes/class-tactly-admin.php:581 includes/class-tactly-admin.php:585
-msgid "s"
-msgstr "с"
-
-#: includes/class-tactly-admin.php:584
-msgid "Change icons every"
-msgstr "Смена иконок раз в"
-
-#: includes/class-tactly-admin.php:588
-msgid "Fold into the circle after"
-msgstr "Свернуть в кружок через"
-
-#: includes/class-tactly-admin.php:589
-msgid "s, 0 = never"
-msgstr "с, 0 = не сворачивать"
-
-#: includes/class-tactly-admin.php:592
-msgid "Pulse"
-msgstr "Пульс"
-
-#: includes/class-tactly-admin.php:593
-msgid "Pulsing ring around the circle"
-msgstr "Пульсирующее кольцо вокруг круга"
-
-#: includes/class-tactly-admin.php:599
+#: includes/class-tactly-admin.php:619
 msgid "5. Hiding and where to show"
 msgstr "5. Скрытие и где показывать"
 
-#: includes/class-tactly-admin.php:600
-msgid "“Hide widget” link and the grip"
-msgstr "Ссылка «Скрыть виджет» и ручка"
-
-#: includes/class-tactly-admin.php:600
-msgid "Visitors can move the widget to the edge or hide it for a while."
-msgstr "Посетитель может убрать виджет к краю или скрыть на время."
-
-#: includes/class-tactly-admin.php:602
-msgid "Menu items"
-msgstr "Пункты меню"
-
-#: includes/class-tactly-admin.php:604
-msgid "Move to the edge"
-msgstr "Свернуть к краю"
-
-#: includes/class-tactly-admin.php:605
-msgid "Hide for 1 hour"
-msgstr "Скрыть на 1 час"
-
-#: includes/class-tactly-admin.php:606
-msgid "Hide until tomorrow"
-msgstr "Скрыть до завтра"
-
-#: includes/class-tactly-admin.php:610
-msgid "Remember the edge tab"
-msgstr "Помнить язычок"
-
-#: includes/class-tactly-admin.php:611
-msgid "until the browser session ends"
-msgstr "до конца сессии браузера"
-
-#: includes/class-tactly-admin.php:612
-msgid "for"
-msgstr "на"
-
-#: includes/class-tactly-admin.php:613
-msgid "days"
-msgstr "дн."
-
-#: includes/class-tactly-admin.php:618
-msgid "Do not show on pages"
-msgstr "Не показывать на страницах"
-
-#: includes/class-tactly-admin.php:622
-msgid "Show only on pages"
-msgstr "Показывать только на страницах"
-
-#: includes/class-tactly-admin.php:623
-msgid "empty = everywhere"
-msgstr "пусто = везде"
-
-#: includes/class-tactly-admin.php:626
-msgid "Quiet mode on pages"
-msgstr "Тихий режим на страницах"
-
-#: includes/class-tactly-admin.php:630
-msgid "One mask per line, starting with /. * means any characters: /course/* matches /course/lesson-3 and /course/a/b. To hide the widget on a single page, tick the box in the editor of that page."
-msgstr "Одна маска в строке, начинается с /. * означает любые символы: /course/* подходит под /course/lesson-3 и /course/a/b. Скрыть виджет на отдельной странице можно галочкой в редакторе этой страницы."
-
-#: includes/class-tactly-admin.php:632
-msgid "Show on desktop"
-msgstr "Показывать на ПК"
-
-#: includes/class-tactly-admin.php:633
-msgid "Show on phones"
-msgstr "Показывать на телефонах"
-
-#: includes/class-tactly-admin.php:633
-msgid "Phone = screen up to 767 px wide."
-msgstr "Телефон = экран шириной до 767 px."
-
-#: includes/class-tactly-admin.php:638
+#: includes/class-tactly-admin.php:658
 msgid "6. Analytics and Google Tag Manager"
 msgstr "6. Аналитика и Google Tag Manager"
 
-#: includes/class-tactly-admin.php:639
-msgid "Where to send events"
-msgstr "Куда отправлять события"
-
-#: includes/class-tactly-admin.php:645
-msgid "dataLayer only (Google Tag Manager)"
-msgstr "Только dataLayer (Google Tag Manager)"
-
-#: includes/class-tactly-admin.php:646
-msgid "dataLayer and directly to Yandex Metrica"
-msgstr "dataLayer и напрямую в Метрику"
-
-#: includes/class-tactly-admin.php:647
-msgid "Yandex Metrica only (site without GTM)"
-msgstr "Только в Метрику (сайт без GTM)"
-
-#: includes/class-tactly-admin.php:651
-msgid "If Metrica tags are already set up in GTM, do not turn on direct sending: goals will be counted twice."
-msgstr "Если теги Метрики уже настроены в GTM, не включайте прямую отправку: цели задвоятся."
-
-#: includes/class-tactly-admin.php:653
-msgid "Yandex Metrica counter number"
-msgstr "Номер счётчика Яндекс Метрики"
-
-#: includes/class-tactly-admin.php:655
-msgid "needed only for direct sending; the Metrica counter itself must be on the site"
-msgstr "нужен только для прямой отправки; сам счётчик Метрики должен стоять на сайте"
-
-#: includes/class-tactly-admin.php:658
-msgid "Duplicate old iec_* events"
-msgstr "Дублировать старые события iec_*"
-
-#: includes/class-tactly-admin.php:658
-msgid "For GTM containers with triggers of the old widget: iec_show, iec_click, iec_error_setting."
-msgstr "Для контейнеров GTM с триггерами старого виджета: iec_show, iec_click, iec_error_setting."
-
-#: includes/class-tactly-admin.php:659
-msgid "Debug mode (events in the browser console)"
-msgstr "Режим отладки (события в консоли браузера)"
-
-#: includes/class-tactly-admin.php:659
-msgid "Also available on any page with ?tactly_debug=1."
-msgstr "Также на любой странице с параметром ?tactly_debug=1."
-
-#: includes/class-tactly-admin.php:662
-msgid "Events in dataLayer"
-msgstr "События в dataLayer"
-
-#: includes/class-tactly-admin.php:664
-msgid "Goals for Metrica and the GA4 key event"
-msgstr "Цели для Метрики и ключевое событие GA4"
-
-#: includes/class-tactly-admin.php:667
-msgid "Download the GTM import file"
-msgstr "Скачать файл для импорта в GTM"
-
-#: includes/class-tactly-admin.php:668
-msgid "Copy the goal list"
-msgstr "Скопировать список целей"
-
-#: includes/class-tactly-admin.php:670
-msgid "Import: GTM → Admin → Import container → Merge. After import set the GA4 measurement ID and the Metrica counter number in the two constant variables."
-msgstr "Импорт: GTM → Администрирование → Импорт контейнера → «Объединить». После импорта укажите идентификатор потока GA4 и номер счётчика Метрики в двух переменных-константах."
-
-#: includes/class-tactly-admin.php:682
-msgid "Preview"
-msgstr "Предпросмотр"
-
-#: includes/class-tactly-admin.php:683
-msgid "Device"
-msgstr "Устройство"
-
-#: includes/class-tactly-admin.php:684
-msgid "Desktop"
-msgstr "ПК"
-
-#: includes/class-tactly-admin.php:685
-msgid "Phone"
-msgstr "Телефон"
-
-#: includes/class-tactly-admin.php:688
-msgid "Preview language"
-msgstr "Язык предпросмотра"
-
-#: includes/class-tactly-admin.php:690
-msgid "Widget preview"
-msgstr "Предпросмотр виджета"
-
-#: includes/class-tactly-admin.php:692
-msgid "Quiet mode"
-msgstr "Тихий режим"
-
-#: includes/class-tactly-admin.php:693
-msgid "Changes right away as you edit; reaches the site after “Save Changes”."
-msgstr "Меняется сразу при правке полей, на сайт попадает после «Сохранить изменения»."
-
-#: includes/class-tactly-admin.php:697
-msgid "About the plugin"
-msgstr "О плагине"
-
-#: includes/class-tactly-admin.php:698
-msgid "Contact, with tact"
-msgstr "Связь без навязчивости"
-
-#. translators: %s: developer name with link.
-#: includes/class-tactly-admin.php:703
-msgid "Developer: %s, WordPress webmaster for small businesses."
-msgstr "Разработчик: %s, WordPress-вебмастер для малого бизнеса."
-
-#: includes/class-tactly-admin.php:704
-msgid "Vladimir Kalaganov"
-msgstr "Владимир Калаганов"
-
-#: includes/class-tactly-admin.php:710
-msgid "Message on Telegram"
-msgstr "Написать в Telegram"
-
-#: includes/class-tactly-admin.php:712
-msgid "Need a change, another site or help with the setup? Write to me."
-msgstr "Нужна доработка, другой сайт или помощь с настройкой? Напишите, отвечу."
-
-#. translators: 1: version, 2: developer site link.
-#: includes/class-tactly-admin.php:721
-msgid "Tactly %1$s · Development: %2$s"
-msgstr "Tactly %1$s · Разработка: %2$s"
-
-#: includes/class-tactly-channels.php:58
-msgid "account name without @"
-msgstr "имя аккаунта без @"
-
-#: includes/class-tactly-channels.php:70
-msgid "page name or ID"
-msgstr "имя или ID страницы"
-
-#: includes/class-tactly-channels.php:82
-msgid "user or bot without @"
-msgstr "пользователь или бот без @"
+#: includes/class-tactly-admin.php:492
+msgid "A chat channel opens a conversation with you: it is a button in the panel and rotates in the circle. A profile opens a page, profile or channel: profiles are a row of icons at the bottom of the panel. Drag ⋮⋮ to reorder."
+msgstr "Переписка открывает чат с вами: такие каналы стоят кнопками в панели и меняются в кружке. Профиль ведёт на страницу, профиль или канал: такие ссылки стоят рядом значков внизу панели «Мы в соцсетях». Порядок меняется перетаскиванием за ⋮⋮."
 
 #: includes/class-tactly-channels.php:88
 msgid "A chat needs a personal account or a bot: a link to a channel opens the channel, not a chat."
 msgstr "Для переписки нужен личный аккаунт или бот: ссылка на канал откроет канал, а не чат."
 
-#: includes/class-tactly-channels.php:95
-msgid "number, digits only"
-msgstr "номер, только цифры"
+#: includes/class-tactly-admin.php:721
+msgid "About the plugin"
+msgstr "О плагине"
 
-#: includes/class-tactly-channels.php:107
-msgid "community address"
-msgstr "адрес сообщества"
+#: includes/class-tactly-admin.php:501
+msgid "Add a channel"
+msgstr "Добавить канал"
 
-#: includes/class-tactly-channels.php:119
-msgid "number in international format"
-msgstr "номер в международном формате"
+#: includes/class-tactly-admin.php:551
+msgid "Add a language"
+msgstr "Добавить язык"
 
-#: includes/class-tactly-channels.php:131
-msgid "email address"
-msgstr "адрес почты"
+#: includes/class-tactly-admin.php:532
+msgid "All languages in turn"
+msgstr "Все языки по очереди"
 
-#: includes/class-tactly-channels.php:143
-msgid "account name"
-msgstr "имя аккаунта"
+#: includes/class-tactly-admin.php:683
+msgid "Also available on any page with ?tactly_debug=1."
+msgstr "Также на любой странице с параметром ?tactly_debug=1."
 
-#: includes/class-tactly-channels.php:153
-msgid "page address"
-msgstr "адрес страницы"
+#: includes/class-tactly-admin.php:678
+msgid "Also send events to Google Analytics 4 with gtag()"
+msgstr "Также отправлять события в Google Analytics 4 через gtag()"
 
-#: includes/class-tactly-channels.php:163
-msgid "channel name"
-msgstr "имя канала"
+#: includes/class-tactly-admin.php:533
+msgid "Always the primary language"
+msgstr "Всегда основной язык"
 
-#: includes/class-tactly-channels.php:173
-msgid "group address"
-msgstr "адрес группы"
+#: includes/class-tactly-admin.php:567
+msgid "An empty field takes the text of the primary language. The primary language is shown when the visitor language is not in the list."
+msgstr "Пустое поле берёт текст основного языка. Основной язык показывается, если языка посетителя нет в списке."
 
-#: includes/class-tactly-channels.php:183
-msgid "channel handle"
-msgstr "имя канала"
+#: includes/class-tactly-admin.php:360
+msgid "Button name"
+msgstr "Название кнопки"
 
-#: includes/class-tactly-channels.php:193
-msgid "account"
-msgstr "аккаунт"
+#: includes/class-tactly-admin.php:360
+msgid "Button name (optional)"
+msgstr "Название кнопки (необязательно)"
 
-#: includes/class-tactly-channels.php:203
-msgid "full address https://…"
-msgstr "полный адрес https://…"
+#: includes/class-tactly-admin.php:404
+msgid "Caption under a chat button"
+msgstr "Подпись под кнопкой канала"
+
+#: includes/class-tactly-admin.php:604
+msgid "Change icons every"
+msgstr "Смена иконок раз в"
+
+#: includes/class-tactly-admin.php:538
+msgid "Change language every"
+msgstr "Смена языка раз в"
+
+#: includes/class-tactly-admin.php:717
+msgid "Changes right away as you edit; reaches the site after “Save Changes”."
+msgstr "Меняется сразу при правке полей, на сайт попадает после «Сохранить изменения»."
+
+#: includes/class-tactly-admin.php:335 includes/class-tactly-admin.php:504
+msgid "Chat"
+msgstr "Переписка"
+
+#. translators: %s: expected input, e.g. "account name without @".
+#: includes/class-tactly-admin.php:372
+msgid "Check the value: expected %s."
+msgstr "Проверьте значение: нужно %s."
+
+#. Widget service string
+msgid "Close"
+msgstr "Закрыть"
+
+#. Widget service string
+msgid "Contact us"
+msgstr "Связаться с нами"
+
+#: includes/class-tactly-admin.php:722
+msgid "Contact, with tact"
+msgstr "Связь без навязчивости"
+
+#: includes/class-tactly-admin.php:175
+msgid "Copied"
+msgstr "Скопировано"
+
+#: includes/class-tactly-admin.php:692
+msgid "Copy the goal list"
+msgstr "Скопировать список целей"
+
+#: includes/class-tactly-admin.php:683
+msgid "Debug mode (events in the browser console)"
+msgstr "Режим отладки (события в консоли браузера)"
+
+#: includes/class-tactly-admin.php:708
+msgid "Desktop"
+msgstr "ПК"
+
+#: includes/class-tactly-admin.php:127
+msgid "Developer site"
+msgstr "Сайт разработчика"
+
+#. translators: %s: developer name with link.
+#: includes/class-tactly-admin.php:727
+msgid "Developer: %s, WordPress webmaster for small businesses."
+msgstr "Разработчик: %s, WordPress-вебмастер для малого бизнеса."
+
+#: includes/class-tactly-admin.php:707
+msgid "Device"
+msgstr "Устройство"
+
+#: includes/class-tactly-settings.php:219
+msgid "Direct sending to Yandex Metrica is on, but the counter number is empty: goals will not be sent."
+msgstr "Включена прямая отправка в Метрику, но номер счётчика не указан: цели не будут отправляться."
+
+#: includes/class-tactly-admin.php:638
+msgid "Do not show on pages"
+msgstr "Не показывать на страницах"
+
+#: includes/class-tactly-admin.php:691
+msgid "Download the GTM import file"
+msgstr "Скачать файл для импорта в GTM"
+
+#. Widget service string
+msgid "Drag right to collapse"
+msgstr "Потяните вправо, чтобы свернуть"
+
+#: includes/class-tactly-admin.php:342
+msgid "Drag to reorder or use the arrow keys"
+msgstr "Перетащите или нажимайте стрелки, чтобы поменять порядок"
+
+#: includes/class-tactly-admin.php:681
+msgid "Duplicate old iec_* events"
+msgstr "Дублировать старые события iec_*"
+
+#. Channel name
+msgid "Email"
+msgstr "Email"
+
+#: includes/class-tactly-admin.php:379 includes/class-tactly-admin.php:382
+msgid "Enabled"
+msgstr "Включён"
+
+#: includes/class-tactly-admin.php:686
+msgid "Events in dataLayer"
+msgstr "События в dataLayer"
+
+#: includes/class-tactly-admin.php:178 includes/class-tactly-admin.php:476
+msgid "Fill in at least one channel: without channels the widget is not shown."
+msgstr "Заполните хотя бы один канал: без каналов виджет не показывается."
+
+#: includes/class-tactly-admin.php:608
+msgid "Fold into the circle after"
+msgstr "Свернуть в кружок через"
+
+#: includes/class-tactly-admin.php:584
+msgid "Font"
+msgstr "Шрифт"
+
+#: includes/class-tactly-admin.php:681
+msgid "For GTM containers with triggers of the old widget: iec_show, iec_click, iec_error_setting."
+msgstr "Для контейнеров GTM с триггерами старого виджета: iec_show, iec_click, iec_error_setting."
+
+#: includes/class-tactly-admin.php:678
+msgid "For sites where GA4 is installed without GTM, for example with Site Kit. Chat clicks also send tactly_lead: mark it as a key event in GA4. Do not turn on if GA4 tags for Tactly are set up in GTM: events will be counted twice."
+msgstr "Для сайтов, где GA4 подключён без GTM, например через Site Kit. Клик по переписке также отправляет tactly_lead: отметьте его в GA4 как ключевое событие. Не включайте, если теги GA4 для Tactly настроены в GTM: события посчитаются дважды."
+
+#: includes/class-tactly-admin.php:688
+msgid "Goals for Metrica and the GA4 key event"
+msgstr "Цели для Метрики и ключевое событие GA4"
+
+#: includes/class-tactly-admin.php:625
+msgid "Hide for 1 hour"
+msgstr "Скрыть на 1 час"
 
 #: includes/class-tactly-meta.php:87 includes/class-tactly-meta.php:121
 msgid "Hide the widget on this page"
 msgstr "Скрыть виджет на этой странице"
 
-#: includes/class-tactly-settings.php:182
-msgid "Settings were reset to defaults."
-msgstr "Настройки сброшены к стандартным."
-
-#: includes/class-tactly-settings.php:220
-msgid "Direct sending to Yandex Metrica is on, but the counter number is empty: goals will not be sent."
-msgstr "Включена прямая отправка в Метрику, но номер счётчика не указан: цели не будут отправляться."
-
-#. translators: 1: channel name, 2: value, 3: expected input.
-#: includes/class-tactly-settings.php:324
-msgid "%1$s: “%2$s” does not look right, expected %3$s. The channel is saved, please check it."
-msgstr "%1$s: «%2$s» не похоже на верное значение, нужно %3$s. Канал сохранён, проверьте его."
+#: includes/class-tactly-admin.php:626
+msgid "Hide until tomorrow"
+msgstr "Скрыть до завтра"
 
 #. Widget service string
 msgid "Hide widget"
 msgstr "Скрыть виджет"
 
-msgid "Close"
-msgstr "Закрыть"
+#: includes/class-tactly-admin.php:362
+msgid "Icon"
+msgstr "Иконка"
 
-#. Screen reader label of the widget circle
-msgid "Open contact panel"
-msgstr "Открыть панель связи"
+#: includes/class-tactly-admin.php:671
+msgid "If Metrica tags are already set up in GTM, do not turn on direct sending: goals will be counted twice."
+msgstr "Если теги Метрики уже настроены в GTM, не включайте прямую отправку: цели задвоятся."
 
-#. Screen reader label of the edge tab
-msgid "Open widget"
-msgstr "Развернуть виджет"
+#: includes/class-tactly-admin.php:63
+msgid "If this site uses web analytics, the widget reports anonymous interaction events (for example which channel was clicked) to the analytics tools described elsewhere in this policy. Account names, phone numbers and email addresses are never sent."
+msgstr "Если на сайте используется веб-аналитика, виджет передаёт анонимные события взаимодействия (например, по какому каналу кликнули) в инструменты аналитики, описанные в других разделах этой политики. Имена аккаунтов, номера телефонов и адреса почты никогда не передаются."
 
-msgid "Drag right to collapse"
-msgstr "Потяните вправо, чтобы свернуть"
+#: includes/class-tactly-admin.php:694
+msgid "Import: GTM → Admin → Import container → Merge. After import set the GA4 measurement ID and the Metrica counter number in the two constant variables."
+msgstr "Импорт: GTM → Администрирование → Импорт контейнера → «Объединить». После импорта укажите идентификатор потока GA4 и номер счётчика Метрики в двух переменных-константах."
 
-msgid "Contact us"
-msgstr "Связаться с нами"
-
-msgid "opens in a new tab"
-msgstr "откроется в новой вкладке"
-
-#. Channel name
-msgid "VK Messages"
-msgstr "VK сообщения"
-
-#. Channel name
-msgid "Telegram channel"
-msgstr "Telegram канал"
+#: includes/class-tactly-admin.php:543
+msgid "Languages"
+msgstr "Языки"
 
 #. Channel name
 msgid "Link"
 msgstr "Ссылка"
 
-#. Plugin description
-msgid "A tactful contact button: visitors open a chat with you in Instagram Direct, Messenger, Telegram, WhatsApp and more in one click, and the widget stays out of their way."
-msgstr "Деликатная кнопка связи: посетитель в один клик открывает переписку с вами в Instagram Direct, Messenger, Telegram, WhatsApp и других мессенджерах, а виджет не мешает ему."
+#: includes/class-tactly-admin.php:426
+msgid "Make primary"
+msgstr "Сделать основным"
+
+#: includes/class-tactly-admin.php:622
+msgid "Menu items"
+msgstr "Пункты меню"
+
+#: includes/class-tactly-admin.php:734
+msgid "Message on Telegram"
+msgstr "Написать в Telegram"
+
+#. translators: %s: channel name.
+#: includes/class-tactly-admin.php:342
+msgid "Move %s: arrow up or down"
+msgstr "Переместить %s: стрелка вверх или вниз"
+
+#: includes/class-tactly-admin.php:624
+msgid "Move to the edge"
+msgstr "Свернуть к краю"
+
+#: includes/class-tactly-admin.php:360
+msgid "Name"
+msgstr "Название"
+
+#: includes/class-tactly-admin.php:736
+msgid "Need a change, another site or help with the setup? Write to me."
+msgstr "Нужна доработка, другой сайт или помощь с настройкой? Напишите, отвечу."
+
+#: includes/class-tactly-admin.php:588
+msgid "Offset bottom / right, desktop"
+msgstr "Отступ снизу / справа, ПК"
+
+#: includes/class-tactly-admin.php:594
+msgid "Offset bottom / right, phone"
+msgstr "Отступ снизу / справа, телефон"
+
+#: includes/class-tactly-admin.php:650
+msgid "One mask per line, starting with /. * means any characters: /course/* matches /course/lesson-3 and /course/a/b. To hide the widget on a single page, tick the box in the editor of that page."
+msgstr "Одна маска в строке, начинается с /. * означает любые символы: /course/* подходит под /course/lesson-3 и /course/a/b. Скрыть виджет на отдельной странице можно галочкой в редакторе этой страницы."
+
+#: includes/class-tactly-admin.php:585
+msgid "Only the font family is taken from the site, sizes stay the same."
+msgstr "С сайта берётся только гарнитура, размеры остаются свои."
+
+#. Widget service string
+msgid "Open contact panel"
+msgstr "Открыть панель связи"
+
+#. Widget service string
+msgid "Open widget"
+msgstr "Развернуть виджет"
+
+#: includes/class-tactly-admin.php:531
+msgid "Page language"
+msgstr "Как у страницы"
+
+#: includes/class-tactly-admin.php:403
+msgid "Panel subtitle"
+msgstr "Подзаголовок панели"
+
+#: includes/class-tactly-admin.php:402
+msgid "Panel title"
+msgstr "Заголовок панели"
+
+#: includes/class-tactly-admin.php:709
+msgid "Phone"
+msgstr "Телефон"
+
+#: includes/class-tactly-admin.php:653
+msgid "Phone = screen up to 767 px wide."
+msgstr "Телефон = экран шириной до 767 px."
+
+#: includes/class-tactly-admin.php:400
+msgid "Pill, line 1"
+msgstr "Плашка, строка 1"
+
+#: includes/class-tactly-admin.php:401
+msgid "Pill, line 2"
+msgstr "Плашка, строка 2"
+
+#: includes/class-tactly-admin.php:531
+msgid "Polylang, WPML or <html lang>"
+msgstr "Polylang, WPML или <html lang>"
+
+#: includes/class-tactly-admin.php:706
+msgid "Preview"
+msgstr "Предпросмотр"
+
+#: includes/class-tactly-admin.php:179
+msgid "Preview could not be updated."
+msgstr "Не удалось обновить предпросмотр."
+
+#: includes/class-tactly-admin.php:712
+msgid "Preview language"
+msgstr "Язык предпросмотра"
+
+#: includes/class-tactly-admin.php:335
+msgid "Profile"
+msgstr "Профиль"
+
+#: includes/class-tactly-admin.php:511
+msgid "Profile, page, channel"
+msgstr "Профиль, страница, канал"
+
+#: includes/class-tactly-admin.php:612
+msgid "Pulse"
+msgstr "Пульс"
+
+#: includes/class-tactly-admin.php:613
+msgid "Pulsing ring around the circle"
+msgstr "Пульсирующее кольцо вокруг круга"
+
+#: includes/class-tactly-admin.php:716
+msgid "Quiet mode"
+msgstr "Тихий режим"
+
+#: includes/class-tactly-admin.php:646
+msgid "Quiet mode on pages"
+msgstr "Тихий режим на страницах"
+
+#: includes/class-tactly-admin.php:630
+msgid "Remember the edge tab"
+msgstr "Помнить язычок"
+
+#. translators: %s: channel name.
+#: includes/class-tactly-admin.php:384
+msgid "Remove %s"
+msgstr "Удалить %s"
+
+#: includes/class-tactly-admin.php:427
+msgid "Remove language"
+msgstr "Удалить язык"
+
+#. translators: %s: language name.
+#: includes/class-tactly-admin.php:173
+msgid "Remove the language “%s” and its texts?"
+msgstr "Удалить язык «%s» и его тексты?"
+
+#: includes/class-tactly-admin.php:171
+msgid "Reset all Tactly settings to defaults?"
+msgstr "Сбросить все настройки Tactly к стандартным?"
+
+#: includes/class-tactly-admin.php:470
+msgid "Reset to defaults"
+msgstr "Сбросить к стандартным"
+
+#. Channel name
+msgid "SMS"
+msgstr "SMS"
+
+#: includes/class-tactly-admin.php:471 includes/class-tactly-admin.php:699
+msgid "Save Changes"
+msgstr "Сохранить изменения"
+
+#: includes/class-tactly-admin.php:113
+msgid "Settings"
+msgstr "Настройки"
+
+#: includes/class-tactly-settings.php:181
+msgid "Settings were reset to defaults."
+msgstr "Настройки сброшены к стандартным."
+
+#: includes/class-tactly-admin.php:600
+msgid "Show after page load in"
+msgstr "Задержка показа после загрузки"
+
+#: includes/class-tactly-admin.php:652
+msgid "Show on desktop"
+msgstr "Показывать на ПК"
+
+#: includes/class-tactly-admin.php:653
+msgid "Show on phones"
+msgstr "Показывать на телефонах"
+
+#: includes/class-tactly-admin.php:642
+msgid "Show only on pages"
+msgstr "Показывать только на страницах"
+
+#: includes/class-tactly-admin.php:486
+msgid "Show to administrators only (test mode)"
+msgstr "Показывать только администратору (тест)"
+
+#: includes/class-tactly-admin.php:209
+msgid "Sorry, you are not allowed to do that."
+msgstr "У вас нет прав на это действие."
+
+#: includes/class-tactly-admin.php:66
+msgid "Suggested text:"
+msgstr "Предлагаемый текст:"
+
+#: includes/class-tactly-admin.php:43 includes/class-tactly-admin.php:44
+#: includes/class-tactly-admin.php:468 includes/class-tactly-meta.php:86
+#: includes/class-tactly-meta.php:101
+msgid "Tactly"
+msgstr "Tactly"
+
+#. translators: 1: version, 2: developer site link.
+#: includes/class-tactly-admin.php:745
+msgid "Tactly %1$s · Development: %2$s"
+msgstr "Tactly %1$s · Разработка: %2$s"
+
+#. Channel name
+msgid "Telegram channel"
+msgstr "Telegram канал"
+
+#: includes/class-tactly-admin.php:217
+msgid "The GTM file is missing."
+msgstr "Файл для GTM не найден."
+
+#: includes/class-tactly-admin.php:61
+msgid "The widget does not use cookies and does not collect personal data. To remember whether you folded or hid the widget, it stores a small technical record in your browser (localStorage and sessionStorage); it is never sent to our server."
+msgstr "Виджет не использует cookie и не собирает персональные данные. Чтобы помнить, свернули ли вы виджет или скрыли его, он хранит небольшую техническую запись в вашем браузере (localStorage и sessionStorage); она никогда не отправляется на наш сервер."
+
+#: includes/class-tactly-admin.php:60
+msgid "This site shows a contact widget (Tactly Contact Button) with links to our messengers and social profiles."
+msgstr "На сайте работает виджет связи (Tactly Contact Button) со ссылками на наши мессенджеры и страницы в соцсетях."
+
+#: includes/class-tactly-admin.php:405
+msgid "Title above profiles"
+msgstr "Заголовок над профилями"
+
+#: includes/class-tactly-admin.php:585
+msgid "Use the site font"
+msgstr "Шрифт как у сайта"
+
+#. Channel name
+msgid "VK Messages"
+msgstr "VK сообщения"
+
+#: includes/class-tactly-admin.php:530
+msgid "Visitor language"
+msgstr "По языку посетителя"
+
+#: includes/class-tactly-admin.php:620
+msgid "Visitors can move the widget to the edge or hide it for a while."
+msgstr "Посетитель может убрать виджет к краю или скрыть на время."
+
+#: includes/class-tactly-admin.php:486
+msgid "Visitors do not see the widget while you set it up."
+msgstr "Посетители не видят виджет, пока вы его настраиваете."
+
+#: includes/class-tactly-admin.php:728
+msgid "Vladimir Kalaganov"
+msgstr "Владимир Калаганов"
+
+#: includes/class-tactly-admin.php:62
+msgid "When you click a messenger or social network button, you leave this site and the chosen service (for example Telegram, WhatsApp or Facebook) processes your data under its own privacy policy."
+msgstr "Когда вы нажимаете кнопку мессенджера или соцсети, вы уходите с сайта, и выбранный сервис (например, Telegram, WhatsApp или Facebook) обрабатывает ваши данные по своей политике конфиденциальности."
+
+#: includes/class-tactly-admin.php:659
+msgid "Where to send events"
+msgstr "Куда отправлять события"
+
+#: includes/class-tactly-admin.php:524
+msgid "Which language to show"
+msgstr "Какой язык показывать"
+
+#. translators: %s: contrast ratio, e.g. 3.2.
+#: includes/class-tactly-admin.php:177
+msgid "White text on this color has a contrast of %s:1, below 4.5:1. Choose a darker color so the text stays readable."
+msgstr "Контраст белого текста на этом цвете %s:1, меньше 4,5:1. Выберите цвет темнее, чтобы текст читался."
+
+#: includes/class-tactly-admin.php:574 includes/class-tactly-admin.php:577
+msgid "Widget color"
+msgstr "Цвет виджета"
+
+#: includes/class-tactly-admin.php:485
+msgid "Widget is on"
+msgstr "Виджет включён"
+
+#: includes/class-tactly-admin.php:714
+msgid "Widget preview"
+msgstr "Предпросмотр виджета"
+
+#: includes/class-tactly-admin.php:673
+msgid "Yandex Metrica counter number"
+msgstr "Номер счётчика Яндекс Метрики"
+
+#: includes/class-tactly-admin.php:667
+msgid "Yandex Metrica only (site without GTM)"
+msgstr "Только в Метрику (сайт без GTM)"
+
+#: includes/class-tactly-admin.php:180
+msgid "Your website"
+msgstr "Ваш сайт"
+
+#: includes/class-tactly-admin.php:468
+msgid "a contact button that does not get in the way"
+msgstr "кнопка связи, которая не мешает"
+
+#: includes/class-tactly-channels.php:237
+msgid "account"
+msgstr "аккаунт"
+
+#: includes/class-tactly-channels.php:187
+msgid "account name"
+msgstr "имя аккаунта"
+
+#: includes/class-tactly-channels.php:58 includes/class-tactly-channels.php:247
+msgid "account name without @"
+msgstr "имя аккаунта без @"
+
+#: includes/class-tactly-channels.php:227
+msgid "channel handle"
+msgstr "имя канала"
+
+#: includes/class-tactly-channels.php:207
+msgid "channel name"
+msgstr "имя канала"
+
+#: includes/class-tactly-channels.php:107
+msgid "community address"
+msgstr "адрес сообщества"
+
+#: includes/class-tactly-admin.php:666
+msgid "dataLayer and directly to Yandex Metrica"
+msgstr "dataLayer и напрямую в Метрику"
+
+#: includes/class-tactly-admin.php:665
+msgid "dataLayer only (Google Tag Manager)"
+msgstr "Только dataLayer (Google Tag Manager)"
+
+#: includes/class-tactly-admin.php:633
+msgid "days"
+msgstr "дн."
+
+#: includes/class-tactly-channels.php:175
+msgid "email address"
+msgstr "адрес почты"
+
+#: includes/class-tactly-admin.php:643
+msgid "empty = everywhere"
+msgstr "пусто = везде"
+
+#: includes/class-tactly-admin.php:632
+msgid "for"
+msgstr "на"
+
+#: includes/class-tactly-admin.php:530
+msgid "from the browser settings"
+msgstr "по настройкам браузера"
+
+#: includes/class-tactly-channels.php:267
+msgid "full address https://…"
+msgstr "полный адрес https://…"
+
+#: includes/class-tactly-channels.php:217
+msgid "group address"
+msgstr "адрес группы"
+
+#: includes/class-tactly-channels.php:257
+msgid "in/name or company/name"
+msgstr "in/имя или company/название"
+
+#: includes/class-tactly-admin.php:675
+msgid "needed only for direct sending; the Metrica counter itself must be on the site"
+msgstr "нужен только для прямой отправки; сам счётчик Метрики должен стоять на сайте"
+
+#: includes/class-tactly-channels.php:152
+#: includes/class-tactly-channels.php:164
+msgid "number in international format"
+msgstr "номер в международном формате"
+
+#: includes/class-tactly-channels.php:95 includes/class-tactly-channels.php:119
+#: includes/class-tactly-channels.php:130
+msgid "number, digits only"
+msgstr "номер, только цифры"
+
+#: includes/class-tactly-channels.php:141
+msgid "official account ID without @"
+msgstr "ID официального аккаунта без @"
+
+#. Widget service string
+msgid "opens in a new tab"
+msgstr "откроется в новой вкладке"
+
+#: includes/class-tactly-channels.php:197
+msgid "page address"
+msgstr "адрес страницы"
+
+#: includes/class-tactly-channels.php:70
+msgid "page name or ID"
+msgstr "имя или ID страницы"
+
+#: includes/class-tactly-admin.php:174 includes/class-tactly-admin.php:547
+msgid "primary"
+msgstr "основной"
+
+#: includes/class-tactly-admin.php:601 includes/class-tactly-admin.php:605
+msgid "s"
+msgstr "с"
+
+#: includes/class-tactly-admin.php:609
+msgid "s, 0 = never"
+msgstr "с, 0 = не сворачивать"
+
+#: includes/class-tactly-admin.php:539
+msgid "s, through all languages below"
+msgstr "с, по кругу все языки из списка ниже"
+
+#: includes/class-tactly-admin.php:532
+msgid "the pill text changes smoothly"
+msgstr "текст плашки плавно сменяется"
+
+#: includes/class-tactly-admin.php:631
+msgid "until the browser session ends"
+msgstr "до конца сессии браузера"
+
+#: includes/class-tactly-channels.php:82
+msgid "user or bot without @"
+msgstr "пользователь или бот без @"
+
+#: includes/class-tactly-admin.php:620
+msgid "“Hide widget” link and the grip"
+msgstr "Ссылка «Скрыть виджет» и ручка"
 

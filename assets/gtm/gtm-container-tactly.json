@@ -23,7 +23,7 @@
         "accountId": "0",
         "containerId": "0",
         "tagId": "16",
-        "name": "Tactly: лид",
+        "name": "Tactly: lead",
         "type": "gaawe",
         "parameter": [
           {
@@ -124,7 +124,7 @@
         "accountId": "0",
         "containerId": "0",
         "tagId": "17",
-        "name": "Tactly: все события",
+        "name": "Tactly: all events",
         "type": "gaawe",
         "parameter": [
           {
@@ -300,7 +300,7 @@
         "accountId": "0",
         "containerId": "0",
         "tagId": "18",
-        "name": "Tactly: лид (Метрика)",
+        "name": "Tactly: lead (Yandex Metrica)",
         "type": "html",
         "parameter": [
           {
@@ -330,7 +330,7 @@
         "accountId": "0",
         "containerId": "0",
         "tagId": "19",
-        "name": "Tactly: панель (Метрика)",
+        "name": "Tactly: panel open (Yandex Metrica)",
         "type": "html",
         "parameter": [
           {
@@ -362,7 +362,7 @@
         "accountId": "0",
         "containerId": "0",
         "triggerId": "12",
-        "name": "Tactly: переписка",
+        "name": "Tactly: chat click",
         "type": "CUSTOM_EVENT",
         "customEventFilter": [
           {
@@ -404,7 +404,7 @@
         "accountId": "0",
         "containerId": "0",
         "triggerId": "13",
-        "name": "Tactly: профиль",
+        "name": "Tactly: profile click",
         "type": "CUSTOM_EVENT",
         "customEventFilter": [
           {
@@ -446,7 +446,7 @@
         "accountId": "0",
         "containerId": "0",
         "triggerId": "14",
-        "name": "Tactly: все события",
+        "name": "Tactly: all events",
         "type": "CUSTOM_EVENT",
         "customEventFilter": [
           {
@@ -471,7 +471,7 @@
         "accountId": "0",
         "containerId": "0",
         "triggerId": "15",
-        "name": "Tactly: панель",
+        "name": "Tactly: panel open",
         "type": "CUSTOM_EVENT",
         "customEventFilter": [
           {

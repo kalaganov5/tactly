@@ -31,10 +31,10 @@ variable.push(
 
 // Triggers.
 const eq = ( arg0, arg1, type = 'EQUALS' ) => ( { type, parameter: [ T( 'arg0', arg0 ), T( 'arg1', arg1 ) ] } );
-const trChat = { ...base, triggerId: id(), name: 'Tactly: переписка', type: 'CUSTOM_EVENT', customEventFilter: [ eq( '{{_event}}', 'tactly_click' ) ], filter: [ eq( '{{DLV Tactly channel_type}}', 'chat' ) ], fingerprint: '0' };
-const trProfile = { ...base, triggerId: id(), name: 'Tactly: профиль', type: 'CUSTOM_EVENT', customEventFilter: [ eq( '{{_event}}', 'tactly_click' ) ], filter: [ eq( '{{DLV Tactly channel_type}}', 'profile' ) ], fingerprint: '0' };
-const trAll = { ...base, triggerId: id(), name: 'Tactly: все события', type: 'CUSTOM_EVENT', customEventFilter: [ eq( '{{_event}}', '^tactly_', 'MATCH_REGEX' ) ], fingerprint: '0' };
-const trPanel = { ...base, triggerId: id(), name: 'Tactly: панель', type: 'CUSTOM_EVENT', customEventFilter: [ eq( '{{_event}}', 'tactly_panel_open' ) ], fingerprint: '0' };
+const trChat = { ...base, triggerId: id(), name: 'Tactly: chat click', type: 'CUSTOM_EVENT', customEventFilter: [ eq( '{{_event}}', 'tactly_click' ) ], filter: [ eq( '{{DLV Tactly channel_type}}', 'chat' ) ], fingerprint: '0' };
+const trProfile = { ...base, triggerId: id(), name: 'Tactly: profile click', type: 'CUSTOM_EVENT', customEventFilter: [ eq( '{{_event}}', 'tactly_click' ) ], filter: [ eq( '{{DLV Tactly channel_type}}', 'profile' ) ], fingerprint: '0' };
+const trAll = { ...base, triggerId: id(), name: 'Tactly: all events', type: 'CUSTOM_EVENT', customEventFilter: [ eq( '{{_event}}', '^tactly_', 'MATCH_REGEX' ) ], fingerprint: '0' };
+const trPanel = { ...base, triggerId: id(), name: 'Tactly: panel open', type: 'CUSTOM_EVENT', customEventFilter: [ eq( '{{_event}}', 'tactly_panel_open' ) ], fingerprint: '0' };
 const trigger = [ trChat, trProfile, trAll, trPanel ];
 
 // Tags.
@@ -64,10 +64,10 @@ const html = ( name, code, triggerId ) => ( {
 } );
 
 const tag = [
-	ga4( 'Tactly: лид', 'tactly_lead', [ 'channel', 'place', 'lang', 'device' ], trChat.triggerId ),
-	ga4( 'Tactly: все события', '{{Event}}', [ 'channel', 'channel_type', 'place', 'lang', 'mode', 'device', 'how', 'period', 'from' ], trAll.triggerId ),
+	ga4( 'Tactly: lead', 'tactly_lead', [ 'channel', 'place', 'lang', 'device' ], trChat.triggerId ),
+	ga4( 'Tactly: all events', '{{Event}}', [ 'channel', 'channel_type', 'place', 'lang', 'mode', 'device', 'how', 'period', 'from' ], trAll.triggerId ),
 	html(
-		'Tactly: лид (Метрика)',
+		'Tactly: lead (Yandex Metrica)',
 		[
 			'(function () {',
 			'  if (typeof ym !== "function") return;',
@@ -80,7 +80,7 @@ const tag = [
 		trChat.triggerId
 	),
 	html(
-		'Tactly: панель (Метрика)',
+		'Tactly: panel open (Yandex Metrica)',
 		[ '(function () {', '  if (typeof ym !== "function") return;', '  ym(Number({{Tactly Metrika ID}}), "reachGoal", "tactly_panel_open");', '})();' ].join( '\n' ),
 		trPanel.triggerId
 	),

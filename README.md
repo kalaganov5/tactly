@@ -5,10 +5,10 @@
 *Связь без навязчивости · Kontakt mit Taktgefühl*
 
 - A pill with text and a circle where channel icons rotate. A click opens a panel; every chat button opens a conversation straight away, not a profile.
-- Profiles (Instagram, Facebook, YouTube, TikTok, Telegram channel, VK, custom links) sit as a row of icons under “Follow us”.
-- Out of the way: folds into a circle after 30 s, quiet mode on lesson pages, a “Hide widget” menu (to the edge, for 1 hour, until tomorrow), a grip you drag to the right, an edge tab.
+- Profiles (Instagram, Facebook, YouTube, TikTok, X, LinkedIn, Telegram channel, VK, custom links) sit as a row of icons under “Follow us”.
+- Out of the way: folds into a circle after 30 s, quiet mode on pages you choose, a “Hide widget” menu (to the edge, for 1 hour, until tomorrow), a grip you drag to the right, an edge tab.
 - Any number of languages: by visitor browser, by page (Polylang / WPML / `<html lang>`), rotated with a fade, or fixed.
-- Analytics: `dataLayer` events for Google Tag Manager, optional direct Yandex Metrica goals, a GTM container to import.
+- Analytics: `dataLayer` events for Google Tag Manager, optional direct sending to Google Analytics 4 (`gtag()`) and Yandex Metrica, a GTM container to import.
 - Isolated from theme styles (Shadow DOM, `:host { all: initial }`, px only), one deferred script, no dependencies, no external requests, ~13 KB gzipped.
 - Settings → Tactly with live preview for desktop and phone.
 
@@ -27,9 +27,14 @@ Download `tactly.zip` from [Releases](../../releases) and upload it in **Plugins
 | Telegram | chat | user or bot | `https://t.me/NAME` |
 | WhatsApp | chat | number, digits | `https://wa.me/NUMBER` |
 | VK messages | chat | community | `https://vk.me/NAME` |
+| Viber | chat | number, digits | `viber://chat?number=%2BNUMBER` (opens the Viber app) |
+| Signal | chat | number, digits | `https://signal.me/#p/+NUMBER` |
+| LINE | chat | official account ID | `https://line.me/R/ti/p/@ID` |
 | Phone | chat | number | `tel:+NUMBER` |
+| SMS | chat | number | `sms:+NUMBER` |
 | Email | chat | address | `mailto:ADDRESS` |
-| Instagram, Facebook, Telegram channel, VK, YouTube, TikTok | profile | name | profile URL |
+| Instagram, Facebook, Telegram channel, VK, YouTube, TikTok, X | profile | name | profile URL |
+| LinkedIn | profile | `in/name` or `company/name` | `https://www.linkedin.com/in/name/` |
 | Custom link | profile | https URL, name, icon | as entered |
 
 Pasted links like `https://t.me/name` or `@name` are cleaned up automatically. New services: the `tactly_channel_catalog` filter.
@@ -70,7 +75,7 @@ One visitor action = one `push`. Parameters live in the nested `tactly` object, 
 window.dataLayer.push({ tactly: null });
 window.dataLayer.push({
   event: 'tactly_click',
-  tactly: { channel: 'tg', channel_type: 'chat', place: 'panel', lang: 'de', mode: 'normal', device: 'mobile', version: '1.0.2' }
+  tactly: { channel: 'tg', channel_type: 'chat', place: 'panel', lang: 'de', mode: 'normal', device: 'mobile', version: '1.1.0' }
 });
 ```
 
@@ -88,11 +93,13 @@ window.dataLayer.push({
 
 No personal data: account names, phone numbers and emails never reach `dataLayer`.
 
-**GTM.** Settings → Tactly → “Download the GTM import file” gives a container ([`assets/gtm/gtm-container-tactly.json`](assets/gtm/gtm-container-tactly.json)) with Data Layer variables, triggers “Tactly: переписка / профиль / все события / панель”, a GA4 tag `tactly_lead`, a GA4 tag for all events and two Metrica tags. Import with **Merge**, then set the GA4 measurement ID and the Metrica counter in the two constant variables (the downloaded file already has your saved counter number). Mark `tactly_lead` as a key event in GA4.
+**GTM.** Settings → Tactly → “Download the GTM import file” gives a container ([`assets/gtm/gtm-container-tactly.json`](assets/gtm/gtm-container-tactly.json)) with Data Layer variables, triggers “Tactly: chat click / profile click / all events / panel open”, a GA4 tag `tactly_lead`, a GA4 tag for all events and two Metrica tags. Import with **Merge**, then set the GA4 measurement ID and the Metrica counter in the two constant variables (the downloaded file already has your saved counter number). Mark `tactly_lead` as a key event in GA4.
 
 **Metrica goals** (JavaScript event): `tactly_lead`, `tactly_lead_<channel>` (`tactly_lead_tg`, `tactly_lead_wa`…), `tactly_panel_open`. Direct sending without GTM uses the same names. Do not enable direct sending if GTM already has Metrica tags: goals will be counted twice.
 
-**Legacy.** “Duplicate old iec_* events” also pushes `iec_show`, `iec_click`, `iec_error_setting` for containers built for the old social-easy-widget.
+**GA4 without GTM.** “Also send events to Google Analytics 4 with gtag()” sends every event with `gtag('event', …)` (the `version` parameter becomes `tactly_version`) and an extra `tactly_lead` for chat clicks. Use it when GA4 is installed without GTM, for example with Site Kit; do not combine it with GA4 tags for Tactly in GTM.
+
+**Legacy.** Sites that already had “Duplicate old iec_* events” turned on keep the switch: it also pushes `iec_show`, `iec_click`, `iec_error_setting` for containers built for an older widget. It is hidden on new installs.
 
 **Debug.** Add `?tactly_debug=1` to any URL or turn on debug mode: every event is logged with `console.info`.
 
@@ -104,12 +111,15 @@ No personal data: account names, phone numbers and emails never reach `dataLayer
 | `tactly_config` | `array $config, array $settings, string $mode` |
 | `tactly_channel_catalog` | `array $catalog` |
 | `tactly_language_catalog` | `array $catalog` |
+| `tactly_default_languages` | `array $codes` |
 | `tactly_ui_strings` | `array $strings, string $code` |
 | `tactly_post_types` | `array $types` |
 
 ## Translations
 
-Admin strings and the widget service strings (hide menu, Close, screen reader labels) are in `languages/`: Russian and German are bundled, English is the source. The widget reads service strings in the *widget* language, which can differ from the site locale. A language without a translation falls back to English.
+Admin strings and the widget service strings (hide menu, Close, screen reader labels) are in `languages/`: Russian and German are bundled, English is the source; language packs from translate.wordpress.org take priority. The widget reads service strings in the *widget* language, which can differ from the site locale. Service strings and starting texts are also bundled for Spanish, French, Italian, Portuguese, Polish, Ukrainian, Turkish, Dutch, Japanese and Chinese (`includes/data-widget-strings.php`), so the widget speaks these languages even where no language pack is installed. Other languages fall back to English. Right-to-left languages (Arabic, Hebrew, Persian, Urdu) are aligned to the right automatically.
+
+New installs start with English and Russian (Russian first on Russian sites); change this with the `tactly_default_languages` filter.
 
 ## Development
 

@@ -134,18 +134,106 @@ class Tactly_I18n {
 				'chat'     => 'Opens the chat',
 				'social'   => 'Follow us',
 			),
+			'es' => array(
+				'line1'    => '¿Tienes preguntas?',
+				'line2'    => '¡Nuestro equipo te ayuda!',
+				'title'    => 'Escríbenos',
+				'subtitle' => 'Elige un mensajero para abrir un chat con nosotros',
+				'chat'     => 'Se abre el chat',
+				'social'   => 'Síguenos',
+			),
+			'fr' => array(
+				'line1'    => 'Des questions ?',
+				'line2'    => 'Notre équipe vous répond !',
+				'title'    => 'Écrivez-nous',
+				'subtitle' => 'Choisissez une messagerie pour discuter avec nous',
+				'chat'     => 'Le chat s’ouvre',
+				'social'   => 'Suivez-nous',
+			),
+			'it' => array(
+				'line1'    => 'Hai domande?',
+				'line2'    => 'Il nostro supporto è qui!',
+				'title'    => 'Scrivici',
+				'subtitle' => 'Scegli un’app di messaggi per chattare con noi',
+				'chat'     => 'Si apre la chat',
+				'social'   => 'Seguici',
+			),
+			'pt' => array(
+				'line1'    => 'Tem alguma dúvida?',
+				'line2'    => 'Nosso suporte está aqui!',
+				'title'    => 'Fale conosco',
+				'subtitle' => 'Escolha um mensageiro para abrir um chat conosco',
+				'chat'     => 'Abre o chat',
+				'social'   => 'Siga-nos',
+			),
+			'pl' => array(
+				'line1'    => 'Masz pytania?',
+				'line2'    => 'Chętnie pomożemy!',
+				'title'    => 'Napisz do nas',
+				'subtitle' => 'Wybierz komunikator, aby rozpocząć z nami czat',
+				'chat'     => 'Otwiera czat',
+				'social'   => 'Obserwuj nas',
+			),
+			'uk' => array(
+				'line1'    => 'Залишилися питання?',
+				'line2'    => 'Служба підтримки на зв’язку!',
+				'title'    => 'Напишіть нам',
+				'subtitle' => 'Оберіть месенджер, і відкриється чат із нами',
+				'chat'     => 'Відкриється чат',
+				'social'   => 'Ми в соцмережах',
+			),
+			'tr' => array(
+				'line1'    => 'Sorunuz mu var?',
+				'line2'    => 'Destek ekibimiz burada!',
+				'title'    => 'Bize yazın',
+				'subtitle' => 'Bizimle sohbet etmek için bir uygulama seçin',
+				'chat'     => 'Sohbet açılır',
+				'social'   => 'Bizi takip edin',
+			),
+			'nl' => array(
+				'line1'    => 'Nog vragen?',
+				'line2'    => 'Ons supportteam helpt je!',
+				'title'    => 'Stuur ons een bericht',
+				'subtitle' => 'Kies een messenger om met ons te chatten',
+				'chat'     => 'Opent de chat',
+				'social'   => 'Volg ons',
+			),
+			'ja' => array(
+				'line1'    => 'ご質問はありますか？',
+				'line2'    => 'サポートがお応えします',
+				'title'    => 'メッセージを送る',
+				'subtitle' => 'メッセンジャーを選ぶとチャットが開きます',
+				'chat'     => 'チャットが開きます',
+				'social'   => 'SNSでフォロー',
+			),
+			'zh' => array(
+				'line1'    => '有任何问题吗？',
+				'line2'    => '客服团队随时为您服务',
+				'title'    => '给我们留言',
+				'subtitle' => '选择一个聊天应用，与我们开始对话',
+				'chat'     => '将打开聊天',
+				'social'   => '关注我们',
+			),
 		);
 	}
 
 	/**
-	 * Starting widget language: the site language if the plugin has default
-	 * texts for it, English otherwise.
+	 * Starting widget languages: English and Russian, the site language first
+	 * when it is one of them.
 	 *
-	 * @return string ISO 639-1 code.
+	 * @return string[] ISO 639-1 codes, primary first.
 	 */
-	public static function site_language() {
-		$code = strtolower( substr( (string) get_locale(), 0, 2 ) );
-		return isset( self::default_texts()[ $code ] ) ? $code : 'en';
+	public static function starting_languages() {
+		$codes = 'ru' === strtolower( substr( (string) get_locale(), 0, 2 ) ) ? array( 'ru', 'en' ) : array( 'en', 'ru' );
+
+		/**
+		 * Filters the widget languages of a fresh install, primary first.
+		 *
+		 * @param string[] $codes ISO 639-1 codes.
+		 */
+		$codes = array_values( array_filter( array_map( 'sanitize_key', (array) apply_filters( 'tactly_default_languages', $codes ) ) ) );
+
+		return $codes ? $codes : array( 'en' );
 	}
 
 	/**
@@ -231,6 +319,12 @@ class Tactly_I18n {
 
 		$mo          = self::mo_for( $code );
 		$translation = $mo ? $mo->translate( $msgid ) : $msgid;
+		if ( $translation === $msgid ) {
+			$bundled = self::bundled_strings();
+			if ( isset( $bundled[ $code ][ $msgid ] ) ) {
+				$translation = $bundled[ $code ][ $msgid ];
+			}
+		}
 
 		self::$strings[ $code ][ $msgid ] = $translation;
 		if ( ! self::$dirty ) {
@@ -239,6 +333,19 @@ class Tactly_I18n {
 		}
 
 		return $translation;
+	}
+
+	/**
+	 * Widget strings bundled for languages without a .mo file in the plugin.
+	 *
+	 * @return array<string,array<string,string>> Code => msgid => translation.
+	 */
+	private static function bundled_strings() {
+		static $strings = null;
+		if ( null === $strings ) {
+			$strings = (array) require TACTLY_DIR . 'includes/data-widget-strings.php';
+		}
+		return $strings;
 	}
 
 	/**

@@ -40,6 +40,7 @@ class Tactly_Settings {
 		'hide_menu_1d'  => true,
 		'show_mobile'   => true,
 		'show_desktop'  => true,
+		'ga4_gtag'      => false,
 		'legacy_events' => false,
 		'debug'         => false,
 		'site_font'     => false,
@@ -69,8 +70,8 @@ class Tactly_Settings {
 	 * @return array
 	 */
 	public static function defaults() {
-		$site_lang = Tactly_I18n::site_language();
-		$settings  = array(
+		$langs    = Tactly_I18n::starting_languages();
+		$settings = array(
 			'channels'      => array(
 				array(
 					'id'      => 'c1',
@@ -105,10 +106,8 @@ class Tactly_Settings {
 					'enabled' => true,
 				),
 			),
-			'languages'     => array(
-				$site_lang => Tactly_I18n::blank_language( $site_lang ),
-			),
-			'primary_lang'  => $site_lang,
+			'languages'     => array_combine( $langs, array_map( array( 'Tactly_I18n', 'blank_language' ), $langs ) ),
+			'primary_lang'  => $langs[0],
 			'color'         => self::DEFAULT_COLOR,
 			'exclude_paths' => '',
 			'include_paths' => '',

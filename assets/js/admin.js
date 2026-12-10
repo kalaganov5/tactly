@@ -50,12 +50,25 @@
 		if ( type === 'custom' || type === 'email' ) {
 			return value.replace( /^mailto:/i, '' );
 		}
-		if ( type === 'phone' ) {
-			var plus = /^\s*(tel:)?\+/.test( value ) ? '+' : '';
+		if ( type === 'phone' || type === 'sms' ) {
+			var plus = /^\s*(tel:|sms:)?\+/i.test( value ) ? '+' : '';
 			return plus + value.replace( /\D+/g, '' );
 		}
 		if ( type === 'wa' ) {
 			return value.replace( /^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i, '' ).replace( /\D+/g, '' );
+		}
+		if ( type === 'viber' || type === 'signal' ) {
+			try {
+				value = decodeURIComponent( value );
+			} catch ( e ) {}
+			return value.replace( /^.*(number=|#p\/)/i, '' ).replace( /\D+/g, '' );
+		}
+		if ( type === 'linkedin' ) {
+			var segs = value.replace( /^(https?:)?\/\/[^/]+/i, '' ).replace( /^(www\.)?linkedin\.com/i, '' ).split( /[?#]/ )[ 0 ].split( '/' ).filter( Boolean );
+			if ( segs.length >= 2 && /^(in|company|school)$/i.test( segs[ 0 ] ) ) {
+				return segs[ 0 ].toLowerCase() + '/' + segs[ 1 ];
+			}
+			return segs.length ? 'in/' + segs[ segs.length - 1 ] : '';
 		}
 		if ( /^(https?:)?\/\//i.test( value ) || /^[a-z0-9.-]+\.[a-z]{2,}\//i.test( value ) ) {
 			var parts = value.replace( /^(https?:)?\/\//i, '' ).split( /[?#]/ )[ 0 ].split( '/' ).filter( Boolean );

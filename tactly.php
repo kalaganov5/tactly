@@ -3,7 +3,7 @@
  * Plugin Name:       Tactly Contact Button
  * Plugin URI:        https://github.com/kalaganov5/tactly
  * Description:       A tactful contact button: visitors open a chat with you in Instagram Direct, Messenger, Telegram, WhatsApp and more in one click, and the widget stays out of their way.
- * Version:           1.0.2
+ * Version:           1.1.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Vladimir Kalaganov
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TACTLY_VERSION', '1.0.2' );
+define( 'TACTLY_VERSION', '1.1.0' );
 define( 'TACTLY_FILE', __FILE__ );
 define( 'TACTLY_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TACTLY_URL', plugin_dir_url( __FILE__ ) );

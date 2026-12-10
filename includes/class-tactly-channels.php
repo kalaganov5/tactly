@@ -111,6 +111,39 @@ class Tactly_Channels {
 				'icon'    => 'vk',
 				'legacy'  => 'iec_click_vk',
 			),
+			'viber'      => array(
+				'name'    => 'Viber',
+				'kind'    => 'chat',
+				'url'     => 'viber://chat?number=%2B{value}',
+				'prefix'  => '+',
+				'input'   => __( 'number, digits only', 'tactly' ),
+				'pattern' => '^[0-9]{7,15}$',
+				'bg'      => '#7360F2',
+				'ring'    => '#7360F2',
+				'icon'    => 'viber',
+			),
+			'signal'     => array(
+				'name'    => 'Signal',
+				'kind'    => 'chat',
+				'url'     => 'https://signal.me/#p/+{value}',
+				'prefix'  => '+',
+				'input'   => __( 'number, digits only', 'tactly' ),
+				'pattern' => '^[0-9]{7,15}$',
+				'bg'      => '#3A76F0',
+				'ring'    => '#3A76F0',
+				'icon'    => 'signal',
+			),
+			'line'       => array(
+				'name'    => 'LINE',
+				'kind'    => 'chat',
+				'url'     => 'https://line.me/R/ti/p/@{value}',
+				'prefix'  => 'line.me/R/ti/p/@',
+				'input'   => __( 'official account ID without @', 'tactly' ),
+				'pattern' => '^[A-Za-z0-9._-]{2,40}$',
+				'bg'      => '#06C755',
+				'ring'    => '#06C755',
+				'icon'    => 'line',
+			),
 			'phone'      => array(
 				'name'    => 'Phone',
 				'kind'    => 'chat',
@@ -122,6 +155,17 @@ class Tactly_Channels {
 				'ring'    => '#2271b1',
 				'icon'    => 'phone',
 				'legacy'  => 'iec_click_phone',
+			),
+			'sms'        => array(
+				'name'    => 'SMS',
+				'kind'    => 'chat',
+				'url'     => 'sms:{value}',
+				'prefix'  => 'sms:',
+				'input'   => __( 'number in international format', 'tactly' ),
+				'pattern' => '^\+?[0-9]{7,15}$',
+				'bg'      => '#30A46C',
+				'ring'    => '#30A46C',
+				'icon'    => 'sms',
 			),
 			'email'      => array(
 				'name'    => 'Email',
@@ -195,6 +239,26 @@ class Tactly_Channels {
 				'bg'      => '#111111',
 				'icon'    => 'tiktok',
 			),
+			'x'          => array(
+				'name'    => 'X',
+				'kind'    => 'profile',
+				'url'     => 'https://x.com/{value}',
+				'prefix'  => 'x.com/',
+				'input'   => __( 'account name without @', 'tactly' ),
+				'pattern' => '^[A-Za-z0-9_]{1,15}$',
+				'bg'      => '#000000',
+				'icon'    => 'x',
+			),
+			'linkedin'   => array(
+				'name'    => 'LinkedIn',
+				'kind'    => 'profile',
+				'url'     => 'https://www.linkedin.com/{value}/',
+				'prefix'  => 'linkedin.com/',
+				'input'   => __( 'in/name or company/name', 'tactly' ),
+				'pattern' => '^(in|company|school)/[A-Za-z0-9._%-]{2,100}$',
+				'bg'      => '#0A66C2',
+				'icon'    => 'linkedin',
+			),
 			'custom'     => array(
 				'name'    => 'Link',
 				'kind'    => 'profile',
@@ -234,7 +298,7 @@ class Tactly_Channels {
 	 * @return string[]
 	 */
 	public static function custom_icons() {
-		return array( 'link', 'globe', 'chat', 'instagram', 'facebook', 'telegram', 'whatsapp', 'vk', 'youtube', 'tiktok', 'phone', 'email' );
+		return array( 'link', 'globe', 'chat', 'instagram', 'facebook', 'telegram', 'whatsapp', 'viber', 'signal', 'line', 'vk', 'youtube', 'tiktok', 'x', 'linkedin', 'phone', 'sms', 'email' );
 	}
 
 	/**
@@ -259,6 +323,12 @@ class Tactly_Channels {
 			'link'      => $open . ' fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>',
 			'globe'     => $open . ' fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/></svg>',
 			'chat'      => $open . ' fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>',
+			'viber'     => $open . ' fill="none"><path d="M12 2.6c-4.9 0-8.5 2.7-8.5 7.6 0 2.9 1.1 4.9 3 6.1v3.6l3-2.2c.8.15 1.6.2 2.5.2 4.9 0 8.5-2.7 8.5-7.7S16.9 2.6 12 2.6z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path transform="translate(7.3 5.6) scale(.42)" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.58.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1A17 17 0 0 1 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.46.57 3.58.11.35.03.74-.25 1.02L6.6 10.8z" fill="#fff"/></svg>',
+			'signal'    => $open . ' fill="none"><circle cx="12" cy="12" r="9.6" stroke="#fff" stroke-width="1.6" stroke-dasharray="3.3 1.7"/><path d="M12 5.4a6.6 6.6 0 0 0-5.7 9.9l-.8 3.2 3.2-.8A6.6 6.6 0 1 0 12 5.4z" fill="#fff"/></svg>',
+			'line'      => $open . ' fill="none"><path d="M12 3.4c-5.2 0-9.4 3.4-9.4 7.6 0 3.8 3.3 6.9 7.8 7.5.3.07.7.2.8.45.1.23.06.58.03.8l-.13.8c-.04.24-.19.93.82.5 1-.42 5.5-3.24 7.5-5.55 1.4-1.5 2-3 2-4.5 0-4.2-4.2-7.6-9.4-7.6z" fill="#fff"/><path d="M6.6 9v4h2.1M10.1 9v4M12.1 13V9l2.7 4V9M17.6 9h-2v4h2M15.6 11h1.7" stroke="#06C755" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+			'sms'       => $open . ' fill="none"><path d="M4 5h16a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 17h-9l-4.5 3.5V17H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 5z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8" cy="11" r="1.25" fill="#fff"/><circle cx="12" cy="11" r="1.25" fill="#fff"/><circle cx="16" cy="11" r="1.25" fill="#fff"/></svg>',
+			'x'         => $open . ' fill="#fff"><path transform="translate(3.2 3.2) scale(.733)" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>',
+			'linkedin'  => $open . ' fill="#fff"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zm1.78 13.02H3.56V9h3.56v11.45z"/></svg>',
 		);
 	}
 
@@ -291,9 +361,30 @@ class Tactly_Channels {
 			return $plus . preg_replace( '/\D+/', '', $value );
 		}
 
+		if ( 'sms' === $type ) {
+			$value = preg_replace( '/^sms:/i', '', $value );
+			$plus  = 0 === strpos( ltrim( $value ), '+' ) ? '+' : '';
+			return $plus . preg_replace( '/\D+/', '', $value );
+		}
+
 		if ( 'wa' === $type ) {
 			$value = preg_replace( '#^https?://(wa\.me|api\.whatsapp\.com)/#i', '', $value );
 			return preg_replace( '/\D+/', '', $value );
+		}
+
+		if ( 'viber' === $type || 'signal' === $type ) {
+			$value = preg_replace( '#^.*(number=|\#p/)#i', '', rawurldecode( $value ) );
+			return preg_replace( '/\D+/', '', $value );
+		}
+
+		if ( 'linkedin' === $type ) {
+			$path  = preg_replace( '#^(https?:)?//[^/]+#i', '', $value );
+			$path  = preg_replace( '#^(www\.)?linkedin\.com#i', '', $path );
+			$parts = array_values( array_filter( explode( '/', strtok( $path, '?#' ) ), 'strlen' ) );
+			if ( count( $parts ) >= 2 && in_array( strtolower( $parts[0] ), array( 'in', 'company', 'school' ), true ) ) {
+				return strtolower( $parts[0] ) . '/' . sanitize_text_field( $parts[1] );
+			}
+			return $parts ? 'in/' . sanitize_text_field( end( $parts ) ) : '';
 		}
 
 		// A pasted link: keep the last path segment.
@@ -341,12 +432,17 @@ class Tactly_Channels {
 				return esc_url_raw( $value, array( 'https', 'http' ) );
 			case 'phone':
 				return 'tel:' . preg_replace( '/[^0-9+]/', '', $value );
+			case 'sms':
+				return 'sms:' . preg_replace( '/[^0-9+]/', '', $value );
+			case 'linkedin':
+				$parts = explode( '/', $value, 2 );
+				return 2 === count( $parts ) ? esc_url_raw( 'https://www.linkedin.com/' . $parts[0] . '/' . rawurlencode( $parts[1] ) . '/' ) : '';
 			case 'email':
 				$email = sanitize_email( $value );
 				return $email ? 'mailto:' . $email : '';
 		}
 
 		$url = str_replace( '{value}', rawurlencode( $value ), $record['url'] );
-		return esc_url_raw( $url, array( 'https', 'http', 'tel', 'mailto' ) );
+		return esc_url_raw( $url, array( 'https', 'http', 'tel', 'mailto', 'viber' ) );
 	}
 }

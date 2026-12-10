@@ -98,6 +98,7 @@ class Tactly_Config {
 			'analytics'     => array(
 				'target'  => $settings['analytics_target'],
 				'metrika' => $settings['metrika_id'],
+				'gtag'    => (bool) $settings['ga4_gtag'],
 				'legacy'  => (bool) $settings['legacy_events'],
 				'debug'   => (bool) $settings['debug'],
 			),
