@@ -4,7 +4,7 @@ Tags: contact button, whatsapp, telegram, messenger, instagram
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -77,6 +77,18 @@ The `tactly:ready` event fires on `document` when the widget is mounted. Example
 
 `tactly_click` (channel, channel_type, place), `tactly_panel_open` (from), `tactly_view`, `tactly_fan_open`, `tactly_collapse` (how), `tactly_hide` (period), `tactly_restore`, `tactly_lang`, `tactly_error` (reason). Every event also carries lang, mode, device and version in the nested `tactly` object. Account names, phone numbers and emails are never sent.
 
+== Screenshots ==
+
+1. The pill: two short lines and a circle that cycles through your messengers. It folds into a small circle after a while.
+2. Hover the circle and your chat channels fan out: one click opens a conversation, not a profile.
+3. The contact panel: every chat button opens the conversation straight away, profiles sit in a row below.
+4. “Hide widget” moves it to the screen edge, hides it for an hour or until tomorrow. The grip can be dragged to the right.
+5. On phones the panel is a bottom sheet with large buttons.
+6. Settings → Tactly: channels from a catalog, drag to reorder, a live preview for desktop and phone.
+7. Any number of languages: by visitor browser, by page (Polylang, WPML), rotated or fixed. Ready texts in 13 languages.
+8. Where to show it: URL masks for hiding and quiet mode, desktop and phone, and a checkbox on each page.
+9. Analytics: dataLayer events for Google Tag Manager, direct GA4 or Yandex Metrica, and a ready GTM container to import.
+
 == Settings ==
 
 * General: widget on, administrators only (test mode).
@@ -97,6 +109,10 @@ The `tactly:ready` event fires on `document` when the widget is mounted. Example
 * `tactly_post_types` (array $types): post types with the “Hide the widget” checkbox.
 
 == Changelog ==
+
+= 1.1.1 =
+* Fix: the “Hide widget” menu no longer closes right after it opens with a mouse.
+* Directory icon, banner and screenshots.
 
 = 1.1.0 =
 * Google Analytics 4 without GTM: optional direct sending with gtag(), plus tactly_lead for chat clicks.

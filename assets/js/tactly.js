@@ -1,5 +1,5 @@
 /*!
- * Tactly 1.1.0: a tactful contact button.
+ * Tactly 1.1.1: a tactful contact button.
  * (c) Vladimir Kalaganov, https://kalaganov5.com/ · MIT License
  *
  * One file, no dependencies. Custom element <tactly-widget> with Shadow DOM.
@@ -67,7 +67,8 @@
 		'.hl{position:absolute;top:62px;left:22px;padding:4px 2px;display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:12px;line-height:1.3;color:var(--tactly-muted);opacity:0;pointer-events:none;transition:opacity .2s ease}',
 		'.hl span{text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}',
 		'.hl:hover span{color:var(--tactly-text)}',
-		'.is-hover:not(.is-menu):not(.is-drag) .hl,.no-hover .hl,.hl:focus-visible{opacity:1;pointer-events:auto}',
+		// The link stays while its menu is open: hiding it under the cursor would fire mouseleave and close the menu.
+		'.is-hover:not(.is-drag) .hl,.is-menu .hl,.no-hover .hl,.hl:focus-visible{opacity:1;pointer-events:auto}',
 
 		/* hide menu */
 		'.mw{position:absolute;bottom:60px;left:0;padding-bottom:10px;display:none}',
@@ -1472,7 +1473,7 @@
 	}
 
 	var api = {
-		version: '1.1.0',
+		version: '1.1.1',
 		hide: function () {
 			if ( instance ) {
 				instance.s.apiHidden = true;
