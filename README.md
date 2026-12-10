@@ -70,7 +70,7 @@ One visitor action = one `push`. Parameters live in the nested `tactly` object, 
 window.dataLayer.push({ tactly: null });
 window.dataLayer.push({
   event: 'tactly_click',
-  tactly: { channel: 'tg', channel_type: 'chat', place: 'panel', lang: 'de', mode: 'normal', device: 'mobile', version: '1.0.0' }
+  tactly: { channel: 'tg', channel_type: 'chat', place: 'panel', lang: 'de', mode: 'normal', device: 'mobile', version: '1.0.1' }
 });
 ```
 
@@ -141,7 +141,7 @@ npx @wp-playground/cli server --mount-dir "$(pwd)" /wordpress/wp-content/plugins
 
 ## Uninstall
 
-Deleting the plugin removes the `tactly_settings` option and the `_tactly_hide` post meta (on every site of a multisite network).
+Deleting the plugin removes the `tactly_settings` and `tactly_l10n` options and the `_tactly_hide` post meta (on every site of a multisite network).
 
 ## License
 

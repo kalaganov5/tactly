@@ -30,6 +30,25 @@ class Tactly_I18n {
 	private static $mo = array();
 
 	/**
+	 * Option that caches translated service strings.
+	 */
+	const CACHE_OPTION = 'tactly_l10n';
+
+	/**
+	 * Translated strings by language code, null until read.
+	 *
+	 * @var array<string,array<string,string>>|null
+	 */
+	private static $strings = null;
+
+	/**
+	 * New strings were translated in this request.
+	 *
+	 * @var bool
+	 */
+	private static $dirty = false;
+
+	/**
 	 * Languages the admin can add: ISO 639-1 code => endonym.
 	 *
 	 * @return array<string,string>
@@ -189,11 +208,71 @@ class Tactly_I18n {
 	 * @return string
 	 */
 	public static function translate( $msgid, $code ) {
-		$mo = self::mo_for( $code );
-		if ( ! $mo ) {
+		$code = strtolower( preg_replace( '/[^a-zA-Z]/', '', (string) $code ) );
+		if ( '' === $code || 'en' === $code ) {
 			return $msgid;
 		}
-		return $mo->translate( $msgid );
+
+		self::load_cache();
+		if ( isset( self::$strings[ $code ][ $msgid ] ) ) {
+			return self::$strings[ $code ][ $msgid ];
+		}
+
+		$mo          = self::mo_for( $code );
+		$translation = $mo ? $mo->translate( $msgid ) : $msgid;
+
+		self::$strings[ $code ][ $msgid ] = $translation;
+		if ( ! self::$dirty ) {
+			self::$dirty = true;
+			add_action( 'shutdown', array( __CLASS__, 'save_cache' ) );
+		}
+
+		return $translation;
+	}
+
+	/**
+	 * Read the translation cache once per request.
+	 *
+	 * Parsing .mo files on every page view is the most expensive part of the
+	 * widget config, so translated service strings are kept in a small
+	 * autoloaded option, versioned by the plugin version.
+	 */
+	private static function load_cache() {
+		if ( null !== self::$strings ) {
+			return;
+		}
+		$cache         = get_option( self::CACHE_OPTION );
+		self::$strings = ( is_array( $cache ) && isset( $cache['v'], $cache['s'] ) && TACTLY_VERSION === $cache['v'] && is_array( $cache['s'] ) )
+			? $cache['s']
+			: array();
+	}
+
+	/**
+	 * Store new translations at the end of the request.
+	 */
+	public static function save_cache() {
+		if ( ! self::$dirty || ! is_array( self::$strings ) ) {
+			return;
+		}
+		self::$dirty = false;
+		update_option(
+			self::CACHE_OPTION,
+			array(
+				'v' => TACTLY_VERSION,
+				's' => self::$strings,
+			),
+			true
+		);
+	}
+
+	/**
+	 * Drop the translation cache (language packs updated, settings saved).
+	 */
+	public static function flush_cache() {
+		self::$strings = null;
+		self::$dirty   = false;
+		self::$mo      = array();
+		delete_option( self::CACHE_OPTION );
 	}
 
 	/**

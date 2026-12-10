@@ -1,5 +1,5 @@
 /*!
- * Tactly 1.0.0: a tactful contact button.
+ * Tactly 1.0.1: a tactful contact button.
  * (c) Vladimir Kalaganov, https://kalaganov5.com/ · MIT License
  *
  * One file, no dependencies. Custom element <tactly-widget> with Shadow DOM.
@@ -1450,7 +1450,7 @@
 	}
 
 	var api = {
-		version: '1.0.0',
+		version: '1.0.1',
 		hide: function () {
 			if ( instance ) {
 				instance.s.apiHidden = true;

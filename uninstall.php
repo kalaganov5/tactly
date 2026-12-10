@@ -1,6 +1,6 @@
 <?php
 /**
- * Uninstall: remove the plugin option and the per-post meta.
+ * Uninstall: remove the plugin options and the per-post meta.
  *
  * @package Tactly
  */
@@ -12,6 +12,7 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
  */
 function tactly_uninstall_site() {
 	delete_option( 'tactly_settings' );
+	delete_option( 'tactly_l10n' );
 	delete_post_meta_by_key( '_tactly_hide' );
 }
 
