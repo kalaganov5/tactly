@@ -1,0 +1,142 @@
+/* Tactly settings page */
+
+.tactly-wrap { max-width: 1320px; }
+.tactly-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 8px 0 16px; }
+.tactly-head h1 { margin: 0; padding: 0; font-size: 23px; font-weight: 600; }
+.tactly-head__tagline { font-size: 14px; font-weight: 400; color: #646970; margin-left: 6px; }
+.tactly-head__actions { display: flex; gap: 8px; align-items: center; }
+
+.tactly-layout { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 20px; align-items: start; }
+.tactly-side { position: sticky; top: 46px; display: flex; flex-direction: column; gap: 16px; }
+@media (max-width: 1200px) {
+	.tactly-layout { grid-template-columns: minmax(0, 1fr); }
+	.tactly-side { position: static; }
+}
+
+.tactly-card { background: #fff; border: 1px solid #dcdcde; border-radius: 8px; padding: 18px 20px; margin-bottom: 16px; }
+.tactly-side .tactly-card { margin-bottom: 0; }
+.tactly-card h2 { margin: 0 0 12px; font-size: 16px; }
+.tactly-sub { font-size: 13px; margin: 6px 0 8px; color: #1d2327; }
+.tactly-help { display: block; color: #646970; font-size: 12px; font-weight: 400; margin-top: 2px; }
+.tactly-unit { color: #646970; }
+.tactly-warn { margin: 8px 0 0; padding: 8px 12px; background: #fcf9e8; border-left: 4px solid #dba617; color: #1d2327; }
+.tactly-warn[hidden], [data-show-if][hidden] { display: none !important; }
+
+/* switch */
+.tactly-switch { display: flex; align-items: flex-start; gap: 10px; margin: 10px 0; cursor: pointer; position: relative; }
+.tactly-switch input { position: absolute; opacity: 0; width: 36px; height: 20px; margin: 0; cursor: pointer; }
+.tactly-switch__track { flex: none; width: 36px; height: 20px; border-radius: 10px; background: #8c8f94; position: relative; transition: background .15s; margin-top: 1px; }
+.tactly-switch__track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.tactly-switch input:checked + .tactly-switch__track { background: #2271b1; }
+.tactly-switch input:checked + .tactly-switch__track::after { transform: translateX(16px); }
+.tactly-switch input:focus-visible + .tactly-switch__track { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #2271b1; }
+.tactly-switch__label { line-height: 1.5; }
+.tactly-switch--compact { margin: 0; }
+
+/* radios */
+.tactly-radios { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.tactly-radio { display: flex; align-items: flex-start; gap: 8px; }
+.tactly-radio input { margin-top: 3px; }
+.tactly-radio .tactly-help { display: inline; margin-left: 4px; }
+.tactly-inline { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+.tactly-inline .tactly-help { display: inline; }
+.tactly-checks { margin: 4px 0 8px 46px; border: 0; padding: 0; }
+.tactly-checks legend { font-weight: 600; margin-bottom: 2px; }
+.tactly-checks .tactly-switch { margin: 6px 0; }
+
+/* channels */
+.tactly-chs { margin: 12px 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.tactly-ch { display: grid; grid-template-columns: 28px 36px 150px minmax(0, 1fr) auto auto; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid #dcdcde; border-radius: 8px; background: #fff; margin: 0; }
+.tactly-ch.is-off { background: #f6f7f7; }
+.tactly-ch.is-off .tactly-ch__icon, .tactly-ch.is-off .tactly-ch__meta { opacity: .5; }
+.tactly-ch.is-dragging { opacity: .5; border-style: dashed; }
+.tactly-ch__drag { cursor: grab; color: #8c8f94; font-size: 16px; letter-spacing: -2px; background: none; border: 0; padding: 6px 4px; border-radius: 4px; line-height: 1; }
+.tactly-ch__drag:focus-visible { outline: 2px solid #2271b1; }
+.tactly-ch__icon { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.tactly-ch__icon svg { width: 20px; height: 20px; }
+.tactly-ch__meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.tactly-ch__name { font-size: 13px; }
+.tactly-ch__kind { font-size: 11px; padding: 1px 6px; border-radius: 9px; align-self: flex-start; }
+.tactly-ch__kind--chat { background: #e7f1f8; color: #135e96; }
+.tactly-ch__kind--profile { background: #f0f0f1; color: #50575e; }
+.tactly-ch__fields { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.tactly-ch__value { display: flex; align-items: stretch; min-width: 0; }
+.tactly-ch__prefix { display: flex; align-items: center; padding: 0 8px; background: #f6f7f7; border: 1px solid #8c8f94; border-right: 0; border-radius: 4px 0 0 4px; color: #50575e; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; white-space: nowrap; }
+.tactly-ch__value input { flex: 1; min-width: 80px; border-radius: 0 4px 4px 0; }
+.tactly-ch__value input:only-child { border-radius: 4px; }
+.tactly-ch__input.is-invalid { border-color: #d63638; box-shadow: 0 0 0 1px #d63638; }
+.tactly-ch__extra { display: flex; gap: 6px; }
+.tactly-ch__extra input { flex: 1; min-width: 0; }
+.tactly-ch__error { color: #b32d2e; font-size: 12px; }
+.tactly-ch__error[hidden] { display: none; }
+.tactly-ch__hint { color: #646970; font-size: 12px; }
+.tactly-ch__remove { color: #b32d2e; text-decoration: none; padding: 4px; }
+.tactly-ch__remove:hover { color: #8a2424; }
+@media (max-width: 782px) {
+	.tactly-ch { grid-template-columns: 28px 36px minmax(0, 1fr) auto; }
+	.tactly-ch__fields { grid-column: 1 / -1; }
+}
+.tactly-add select, .tactly-add-lang select { min-width: 220px; }
+
+/* languages */
+.tactly-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 14px 0 0; border-bottom: 1px solid #dcdcde; }
+.tactly-tab { border: 1px solid #dcdcde; border-bottom: 0; background: #f6f7f7; border-radius: 6px 6px 0 0; padding: 7px 12px; cursor: pointer; font-size: 13px; margin-bottom: -1px; color: #1d2327; }
+.tactly-tab code { background: none; padding: 0; font-weight: 600; text-transform: uppercase; }
+.tactly-tab.is-active { background: #fff; border-color: #dcdcde; position: relative; }
+.tactly-tab:focus-visible { outline: 2px solid #2271b1; }
+.tactly-tab__primary { font-style: normal; font-size: 11px; background: #e7f1f8; color: #135e96; padding: 1px 6px; border-radius: 8px; margin-left: 4px; }
+.tactly-tab__primary[hidden] { display: none; }
+.tactly-add-lang { margin-left: auto; padding-bottom: 6px; }
+.tactly-lang { padding: 14px 0 4px; }
+.tactly-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; }
+@media (max-width: 960px) { .tactly-grid { grid-template-columns: 1fr; } }
+.tactly-field { margin: 6px 0; display: flex; flex-direction: column; gap: 4px; }
+.tactly-field label { font-weight: 600; }
+.tactly-field .regular-text, .tactly-field textarea { width: 100%; }
+.tactly-count-wrap { position: relative; display: block; }
+.tactly-count-wrap input { padding-right: 52px; }
+.tactly-count { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); color: #8c8f94; font-size: 11px; pointer-events: none; }
+.tactly-count.is-near { color: #b32d2e; }
+.tactly-lang__actions { display: flex; gap: 12px; align-items: center; margin: 8px 0 0; }
+.tactly-lang__remove { color: #b32d2e; }
+.tactly-lang__remove:disabled, .tactly-lang__primary:disabled { opacity: .5; cursor: default; }
+
+/* look */
+.tactly-rows { display: flex; flex-direction: column; }
+.tactly-row { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid #f0f0f1; }
+.tactly-row:first-child { border-top: 0; }
+.tactly-row > span, .tactly-row > label { font-weight: 600; }
+.tactly-row .tactly-switch { margin: 0; }
+@media (max-width: 782px) { .tactly-row { grid-template-columns: 1fr; } }
+.tactly-color { display: inline-flex; align-items: center; gap: 8px; }
+.tactly-color input[type="color"] { width: 40px; height: 32px; padding: 2px; border: 1px solid #8c8f94; border-radius: 4px; background: #fff; cursor: pointer; }
+.tactly-color .code { width: 100px; text-transform: uppercase; }
+.tactly-pair { display: flex; align-items: center; gap: 6px; }
+
+/* where */
+.tactly-masks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+@media (max-width: 960px) { .tactly-masks { grid-template-columns: 1fr; } }
+
+/* analytics */
+.tactly-events { margin-top: 12px; padding: 12px 14px; background: #f6f7f7; border-radius: 6px; }
+.tactly-events code { font-size: 12px; }
+#tactly-goals { display: block; white-space: pre-wrap; margin-top: 4px; background: none; padding: 0; }
+.tactly-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.tactly-buttons .dashicons { vertical-align: text-bottom; font-size: 16px; width: 16px; height: 16px; margin-top: 2px; }
+
+/* preview */
+.tactly-preview__bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.tactly-preview__bar h2 { margin: 0; }
+.tactly-seg { display: inline-flex; background: #f0f0f1; border-radius: 6px; padding: 3px; }
+.tactly-seg button, .tactly-preview__langs button { border: 0; background: none; border-radius: 4px; padding: 4px 10px; cursor: pointer; font-size: 12px; color: #1d2327; }
+.tactly-seg button.is-active, .tactly-preview__langs button.is-active { background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.12); font-weight: 600; }
+.tactly-preview__langs { display: flex; gap: 4px; margin-bottom: 8px; min-height: 0; }
+.tactly-preview__langs:empty { display: none; }
+.tactly-preview__langs button { text-transform: uppercase; background: #f0f0f1; }
+.tactly-preview__frame { position: relative; overflow: hidden; border-radius: 8px; background: #F6F7F9; border: 1px solid #dcdcde; }
+.tactly-preview__frame iframe { display: block; border: 0; transform-origin: 0 0; background: #F6F7F9; }
+.tactly-preview__frame.is-error { outline: 2px solid #d63638; }
+.tactly-preview__quiet { display: block; margin: 10px 0 4px; }
+
+.tactly-about__name { font-size: 14px; }
+.tactly-footer { color: #646970; margin: 20px 0 0; }

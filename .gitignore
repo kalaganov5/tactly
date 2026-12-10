@@ -1,0 +1,17 @@
+# Dependencies
+/vendor/
+/node_modules/
+
+# Build output
+*.zip
+
+# Private working materials (spec, mockups, client references)
+/docs/
+/design/
+/reference/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

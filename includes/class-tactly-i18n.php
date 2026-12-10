@@ -1,0 +1,261 @@
+<?php
+/**
+ * Languages of the widget: catalog, default texts and service strings.
+ *
+ * Widget texts (pill, panel) are typed by the admin per language.
+ * Service strings (hide menu, Close, screen reader labels, channel names)
+ * come from the plugin .po/.mo files in the widget language, which may
+ * differ from the site locale, so they are read from the .mo file directly.
+ *
+ * @package Tactly
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Widget languages.
+ */
+class Tactly_I18n {
+
+	/**
+	 * Text fields of a language.
+	 */
+	const FIELDS = array( 'line1', 'line2', 'title', 'subtitle', 'chat', 'social' );
+
+	/**
+	 * Loaded MO files by language code.
+	 *
+	 * @var array<string,MO|false>
+	 */
+	private static $mo = array();
+
+	/**
+	 * Languages the admin can add: ISO 639-1 code => endonym.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function catalog() {
+		$catalog = array(
+			'ru' => 'Русский',
+			'de' => 'Deutsch',
+			'en' => 'English',
+			'uk' => 'Українська',
+			'pl' => 'Polski',
+			'fr' => 'Français',
+			'es' => 'Español',
+			'it' => 'Italiano',
+			'pt' => 'Português',
+			'nl' => 'Nederlands',
+			'tr' => 'Türkçe',
+			'kk' => 'Қазақша',
+			'be' => 'Беларуская',
+			'uz' => 'Oʻzbekcha',
+			'az' => 'Azərbaycanca',
+			'hy' => 'Հայերեն',
+			'ka' => 'ქართული',
+			'cs' => 'Čeština',
+			'sk' => 'Slovenčina',
+			'sl' => 'Slovenščina',
+			'hr' => 'Hrvatski',
+			'sr' => 'Српски',
+			'bg' => 'Български',
+			'ro' => 'Română',
+			'hu' => 'Magyar',
+			'el' => 'Ελληνικά',
+			'fi' => 'Suomi',
+			'sv' => 'Svenska',
+			'da' => 'Dansk',
+			'no' => 'Norsk',
+			'et' => 'Eesti',
+			'lv' => 'Latviešu',
+			'lt' => 'Lietuvių',
+			'he' => 'עברית',
+			'ar' => 'العربية',
+			'zh' => '中文',
+			'ja' => '日本語',
+			'ko' => '한국어',
+		);
+
+		/**
+		 * Filters the language catalog offered in the admin.
+		 *
+		 * @param array $catalog ISO 639-1 code => endonym.
+		 */
+		return (array) apply_filters( 'tactly_language_catalog', $catalog );
+	}
+
+	/**
+	 * Default texts for languages that have them.
+	 *
+	 * @return array<string,array<string,string>>
+	 */
+	public static function default_texts() {
+		return array(
+			'ru' => array(
+				'line1'    => 'Остались вопросы?',
+				'line2'    => 'Служба поддержки на связи!',
+				'title'    => 'Напишите нам',
+				'subtitle' => 'Выберите мессенджер, откроется переписка с нами',
+				'chat'     => 'Откроется переписка',
+				'social'   => 'Мы в соцсетях',
+			),
+			'de' => array(
+				'line1'    => 'Noch Fragen?',
+				'line2'    => 'Unser Support ist erreichbar.',
+				'title'    => 'Schreiben Sie uns',
+				'subtitle' => 'Wählen Sie einen Messenger, der Chat mit uns öffnet sich direkt',
+				'chat'     => 'Chat öffnet sich direkt',
+				'social'   => 'Wir in sozialen Netzwerken',
+			),
+			'en' => array(
+				'line1'    => 'Any questions?',
+				'line2'    => 'Our support team is here!',
+				'title'    => 'Write to us',
+				'subtitle' => 'Choose a messenger to open a chat with us',
+				'chat'     => 'Opens the chat',
+				'social'   => 'Follow us',
+			),
+		);
+	}
+
+	/**
+	 * A language record with defaults (or empty fields).
+	 *
+	 * @param string $code ISO 639-1 code.
+	 * @return array
+	 */
+	public static function blank_language( $code ) {
+		$catalog  = self::catalog();
+		$defaults = self::default_texts();
+		$record   = array( 'name' => isset( $catalog[ $code ] ) ? $catalog[ $code ] : strtoupper( $code ) );
+
+		foreach ( self::FIELDS as $field ) {
+			$record[ $field ] = isset( $defaults[ $code ][ $field ] ) ? $defaults[ $code ][ $field ] : '';
+		}
+
+		return $record;
+	}
+
+	/**
+	 * Service strings in English (msgids of the plugin .po files).
+	 *
+	 * @return array<string,string>
+	 */
+	public static function ui_source() {
+		return array(
+			'hide_link' => 'Hide widget',
+			'menu_tab'  => 'Move to the edge',
+			'menu_1h'   => 'Hide for 1 hour',
+			'menu_1d'   => 'Hide until tomorrow',
+			'close'     => 'Close',
+			'open'      => 'Open contact panel',
+			'expand'    => 'Open widget',
+			'grip'      => 'Drag right to collapse',
+			'contact'   => 'Contact us',
+			'new_tab'   => 'opens in a new tab',
+		);
+	}
+
+	/**
+	 * Service strings translated into a widget language.
+	 *
+	 * @param string $code ISO 639-1 code.
+	 * @return array<string,string>
+	 */
+	public static function ui_strings( $code ) {
+		$out = array();
+		foreach ( self::ui_source() as $key => $msgid ) {
+			$out[ $key ] = self::translate( $msgid, $code );
+		}
+
+		/**
+		 * Filters service strings of the widget for a language.
+		 *
+		 * @param array  $out  Key => translated string.
+		 * @param string $code Language code.
+		 */
+		return (array) apply_filters( 'tactly_ui_strings', $out, $code );
+	}
+
+	/**
+	 * Translate an English string into a widget language using the plugin .mo files.
+	 *
+	 * Lookup order: wp-content/languages/plugins/tactly-{locale}.mo,
+	 * then the bundled languages/tactly-{locale}.mo. English or a missing file
+	 * returns the English source.
+	 *
+	 * @param string $msgid English string.
+	 * @param string $code  ISO 639-1 code.
+	 * @return string
+	 */
+	public static function translate( $msgid, $code ) {
+		$mo = self::mo_for( $code );
+		if ( ! $mo ) {
+			return $msgid;
+		}
+		return $mo->translate( $msgid );
+	}
+
+	/**
+	 * Find and load the .mo file for a language code.
+	 *
+	 * @param string $code ISO 639-1 code.
+	 * @return MO|false
+	 */
+	private static function mo_for( $code ) {
+		$code = strtolower( preg_replace( '/[^a-zA-Z]/', '', (string) $code ) );
+		if ( '' === $code || 'en' === $code ) {
+			return false;
+		}
+		if ( array_key_exists( $code, self::$mo ) ) {
+			return self::$mo[ $code ];
+		}
+
+		self::$mo[ $code ] = false;
+
+		$dirs = array( WP_LANG_DIR . '/plugins', TACTLY_DIR . 'languages' );
+		foreach ( $dirs as $dir ) {
+			$files = array_merge(
+				(array) glob( $dir . '/tactly-' . $code . '.mo' ),
+				(array) glob( $dir . '/tactly-' . $code . '_*.mo' )
+			);
+			$files = array_filter( $files );
+			if ( ! $files ) {
+				continue;
+			}
+			// Prefer the "main" locale, e.g. de_DE over de_AT.
+			$main = $dir . '/tactly-' . $code . '_' . strtoupper( $code ) . '.mo';
+			$file = in_array( $main, $files, true ) ? $main : reset( $files );
+
+			if ( ! class_exists( 'MO' ) ) {
+				require_once ABSPATH . WPINC . '/pomo/mo.php';
+			}
+			$mo = new MO();
+			if ( $mo->import_from_file( $file ) ) {
+				self::$mo[ $code ] = $mo;
+				break;
+			}
+		}
+
+		return self::$mo[ $code ];
+	}
+
+	/**
+	 * Current page language from Polylang or WPML, or an empty string.
+	 *
+	 * @return string
+	 */
+	public static function page_language() {
+		$lang = '';
+
+		if ( function_exists( 'pll_current_language' ) ) {
+			$lang = (string) pll_current_language( 'slug' );
+		}
+
+		if ( '' === $lang && has_filter( 'wpml_current_language' ) ) {
+			$lang = (string) apply_filters( 'wpml_current_language', null ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML hook.
+		}
+
+		return strtolower( substr( $lang, 0, 2 ) );
+	}
+}

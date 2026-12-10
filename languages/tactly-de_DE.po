@@ -1,0 +1,634 @@
+# Tactly German translation.
+# This file is distributed under the MIT License.
+msgid ""
+msgstr ""
+"Project-Id-Version: Tactly 1.0.0\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: tactly\n"
+
+#: includes/class-tactly-admin.php:42 includes/class-tactly-admin.php:43
+#: includes/class-tactly-admin.php:448 includes/class-tactly-meta.php:86
+#: includes/class-tactly-meta.php:101
+msgid "Tactly"
+msgstr "Tactly"
+
+#: includes/class-tactly-admin.php:89
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: includes/class-tactly-admin.php:103
+msgid "Developer site"
+msgstr "Website des Entwicklers"
+
+#: includes/class-tactly-admin.php:147
+msgid "Reset all Tactly settings to defaults?"
+msgstr "Alle Tactly-Einstellungen auf Standard zurücksetzen?"
+
+#. translators: %s: language name.
+#: includes/class-tactly-admin.php:149
+msgid "Remove the language “%s” and its texts?"
+msgstr "Die Sprache „%s“ und ihre Texte entfernen?"
+
+#: includes/class-tactly-admin.php:150 includes/class-tactly-admin.php:527
+msgid "primary"
+msgstr "Hauptsprache"
+
+#: includes/class-tactly-admin.php:151
+msgid "Copied"
+msgstr "Kopiert"
+
+#. translators: %s: contrast ratio, e.g. 3.2.
+#: includes/class-tactly-admin.php:153
+msgid "White text on this color has a contrast of %s:1, below 4.5:1. Choose a darker color so the text stays readable."
+msgstr "Weißer Text auf dieser Farbe hat einen Kontrast von %s:1, weniger als 4,5:1. Wählen Sie eine dunklere Farbe, damit der Text lesbar bleibt."
+
+#: includes/class-tactly-admin.php:154 includes/class-tactly-admin.php:456
+msgid "Fill in at least one channel: without channels the widget is not shown."
+msgstr "Füllen Sie mindestens einen Kanal aus: ohne Kanäle wird das Widget nicht angezeigt."
+
+#: includes/class-tactly-admin.php:155
+msgid "Preview could not be updated."
+msgstr "Die Vorschau konnte nicht aktualisiert werden."
+
+#: includes/class-tactly-admin.php:156
+msgid "Your website"
+msgstr "Ihre Website"
+
+#: includes/class-tactly-admin.php:185
+msgid "Sorry, you are not allowed to do that."
+msgstr "Sie sind dazu leider nicht berechtigt."
+
+#: includes/class-tactly-admin.php:193
+msgid "The GTM file is missing."
+msgstr "Die GTM-Datei fehlt."
+
+#: includes/class-tactly-admin.php:313 includes/class-tactly-admin.php:484
+msgid "Chat"
+msgstr "Chat"
+
+#: includes/class-tactly-admin.php:313
+msgid "Profile"
+msgstr "Profil"
+
+#: includes/class-tactly-admin.php:320
+msgid "Drag to reorder or use the arrow keys"
+msgstr "Ziehen oder Pfeiltasten nutzen, um die Reihenfolge zu ändern"
+
+#. translators: %s: channel name.
+#: includes/class-tactly-admin.php:320
+msgid "Move %s: arrow up or down"
+msgstr "%s verschieben: Pfeil nach oben oder unten"
+
+#: includes/class-tactly-admin.php:338
+msgid "Name"
+msgstr "Name"
+
+#: includes/class-tactly-admin.php:338
+msgid "Button name (optional)"
+msgstr "Name der Schaltfläche (optional)"
+
+#: includes/class-tactly-admin.php:338
+msgid "Button name"
+msgstr "Name der Schaltfläche"
+
+#: includes/class-tactly-admin.php:340
+msgid "Icon"
+msgstr "Symbol"
+
+#. translators: %s: expected input, e.g. "account name without @".
+#: includes/class-tactly-admin.php:350
+msgid "Check the value: expected %s."
+msgstr "Prüfen Sie den Wert: erwartet wird %s."
+
+#: includes/class-tactly-admin.php:357 includes/class-tactly-admin.php:360
+msgid "Enabled"
+msgstr "Aktiv"
+
+#. translators: %s: channel name.
+#: includes/class-tactly-admin.php:362
+msgid "Remove %s"
+msgstr "%s entfernen"
+
+#: includes/class-tactly-admin.php:378
+msgid "Pill, line 1"
+msgstr "Leiste, Zeile 1"
+
+#: includes/class-tactly-admin.php:379
+msgid "Pill, line 2"
+msgstr "Leiste, Zeile 2"
+
+#: includes/class-tactly-admin.php:380
+msgid "Panel title"
+msgstr "Titel des Panels"
+
+#: includes/class-tactly-admin.php:381
+msgid "Panel subtitle"
+msgstr "Untertitel des Panels"
+
+#: includes/class-tactly-admin.php:382
+msgid "Caption under a chat button"
+msgstr "Text unter einer Chat-Schaltfläche"
+
+#: includes/class-tactly-admin.php:383
+msgid "Title above profiles"
+msgstr "Titel über den Profilen"
+
+#: includes/class-tactly-admin.php:404
+msgid "Make primary"
+msgstr "Als Hauptsprache festlegen"
+
+#: includes/class-tactly-admin.php:405
+msgid "Remove language"
+msgstr "Sprache entfernen"
+
+#: includes/class-tactly-admin.php:448
+msgid "a contact button that does not get in the way"
+msgstr "ein Kontaktknopf, der nicht stört"
+
+#: includes/class-tactly-admin.php:450
+msgid "Reset to defaults"
+msgstr "Auf Standard zurücksetzen"
+
+#: includes/class-tactly-admin.php:451 includes/class-tactly-admin.php:675
+msgid "Save Changes"
+msgstr "Änderungen speichern"
+
+#: includes/class-tactly-admin.php:463
+msgid "1. General"
+msgstr "1. Allgemein"
+
+#: includes/class-tactly-admin.php:465
+msgid "Widget is on"
+msgstr "Widget ist aktiv"
+
+#: includes/class-tactly-admin.php:466
+msgid "Show to administrators only (test mode)"
+msgstr "Nur Administratoren zeigen (Testmodus)"
+
+#: includes/class-tactly-admin.php:466
+msgid "Visitors do not see the widget while you set it up."
+msgstr "Besucher sehen das Widget nicht, während Sie es einrichten."
+
+#: includes/class-tactly-admin.php:471
+msgid "2. Channels"
+msgstr "2. Kanäle"
+
+#: includes/class-tactly-admin.php:472
+msgid "A chat channel opens a conversation with you: it is a button in the panel and rotates in the circle. A profile opens a page, profile or channel: profiles are a row of icons at the bottom of the panel. Drag ⋮⋮ to reorder."
+msgstr "Ein Chat-Kanal öffnet ein Gespräch mit Ihnen: Er ist eine Schaltfläche im Panel und wechselt im Kreis. Ein Profil öffnet eine Seite, ein Profil oder einen Kanal: Profile stehen als Symbolreihe unten im Panel. Reihenfolge per Ziehen an ⋮⋮ ändern."
+
+#: includes/class-tactly-admin.php:481
+msgid "Add a channel"
+msgstr "Kanal hinzufügen"
+
+#: includes/class-tactly-admin.php:483
+msgid "+ Add a channel"
+msgstr "+ Kanal hinzufügen"
+
+#: includes/class-tactly-admin.php:491
+msgid "Profile, page, channel"
+msgstr "Profil, Seite, Kanal"
+
+#: includes/class-tactly-admin.php:503
+msgid "3. Languages and texts"
+msgstr "3. Sprachen und Texte"
+
+#: includes/class-tactly-admin.php:504
+msgid "Which language to show"
+msgstr "Welche Sprache anzeigen"
+
+#: includes/class-tactly-admin.php:510
+msgid "Visitor language"
+msgstr "Sprache des Besuchers"
+
+#: includes/class-tactly-admin.php:510
+msgid "from the browser settings"
+msgstr "aus den Browsereinstellungen"
+
+#: includes/class-tactly-admin.php:511
+msgid "Page language"
+msgstr "Sprache der Seite"
+
+#: includes/class-tactly-admin.php:511
+msgid "Polylang, WPML or <html lang>"
+msgstr "Polylang, WPML oder <html lang>"
+
+#: includes/class-tactly-admin.php:512
+msgid "All languages in turn"
+msgstr "Alle Sprachen abwechselnd"
+
+#: includes/class-tactly-admin.php:512
+msgid "the pill text changes smoothly"
+msgstr "der Text der Leiste wechselt sanft"
+
+#: includes/class-tactly-admin.php:513
+msgid "Always the primary language"
+msgstr "Immer die Hauptsprache"
+
+#: includes/class-tactly-admin.php:518
+msgid "Change language every"
+msgstr "Sprache wechseln alle"
+
+#: includes/class-tactly-admin.php:519
+msgid "s, through all languages below"
+msgstr "s, reihum durch alle Sprachen unten"
+
+#: includes/class-tactly-admin.php:523
+msgid "Languages"
+msgstr "Sprachen"
+
+#: includes/class-tactly-admin.php:531
+msgid "Add a language"
+msgstr "Sprache hinzufügen"
+
+#: includes/class-tactly-admin.php:533
+msgid "+ Add a language"
+msgstr "+ Sprache hinzufügen"
+
+#: includes/class-tactly-admin.php:547
+msgid "An empty field takes the text of the primary language. The primary language is shown when the visitor language is not in the list."
+msgstr "Ein leeres Feld übernimmt den Text der Hauptsprache. Die Hauptsprache wird angezeigt, wenn die Sprache des Besuchers nicht in der Liste ist."
+
+#: includes/class-tactly-admin.php:551
+msgid "4. Look and behaviour"
+msgstr "4. Aussehen und Verhalten"
+
+#: includes/class-tactly-admin.php:554 includes/class-tactly-admin.php:557
+msgid "Widget color"
+msgstr "Farbe des Widgets"
+
+#: includes/class-tactly-admin.php:564
+msgid "Font"
+msgstr "Schrift"
+
+#: includes/class-tactly-admin.php:565
+msgid "Use the site font"
+msgstr "Schrift der Website verwenden"
+
+#: includes/class-tactly-admin.php:565
+msgid "Only the font family is taken from the site, sizes stay the same."
+msgstr "Von der Website wird nur die Schriftfamilie übernommen, die Größen bleiben gleich."
+
+#: includes/class-tactly-admin.php:568
+msgid "Offset bottom / right, desktop"
+msgstr "Abstand unten / rechts, Desktop"
+
+#: includes/class-tactly-admin.php:574
+msgid "Offset bottom / right, phone"
+msgstr "Abstand unten / rechts, Telefon"
+
+#: includes/class-tactly-admin.php:580
+msgid "Show after page load in"
+msgstr "Anzeigen nach dem Laden in"
+
+#: includes/class-tactly-admin.php:581 includes/class-tactly-admin.php:585
+msgid "s"
+msgstr "s"
+
+#: includes/class-tactly-admin.php:584
+msgid "Change icons every"
+msgstr "Symbole wechseln alle"
+
+#: includes/class-tactly-admin.php:588
+msgid "Fold into the circle after"
+msgstr "In den Kreis einklappen nach"
+
+#: includes/class-tactly-admin.php:589
+msgid "s, 0 = never"
+msgstr "s, 0 = nie"
+
+#: includes/class-tactly-admin.php:592
+msgid "Pulse"
+msgstr "Puls"
+
+#: includes/class-tactly-admin.php:593
+msgid "Pulsing ring around the circle"
+msgstr "Pulsierender Ring um den Kreis"
+
+#: includes/class-tactly-admin.php:599
+msgid "5. Hiding and where to show"
+msgstr "5. Ausblenden und wo anzeigen"
+
+#: includes/class-tactly-admin.php:600
+msgid "“Hide widget” link and the grip"
+msgstr "Link „Widget ausblenden“ und Griff"
+
+#: includes/class-tactly-admin.php:600
+msgid "Visitors can move the widget to the edge or hide it for a while."
+msgstr "Besucher können das Widget an den Rand schieben oder für eine Weile ausblenden."
+
+#: includes/class-tactly-admin.php:602
+msgid "Menu items"
+msgstr "Menüpunkte"
+
+#: includes/class-tactly-admin.php:604
+msgid "Move to the edge"
+msgstr "An den Rand"
+
+#: includes/class-tactly-admin.php:605
+msgid "Hide for 1 hour"
+msgstr "Für 1 Stunde ausblenden"
+
+#: includes/class-tactly-admin.php:606
+msgid "Hide until tomorrow"
+msgstr "Bis morgen ausblenden"
+
+#: includes/class-tactly-admin.php:610
+msgid "Remember the edge tab"
+msgstr "Randlasche merken"
+
+#: includes/class-tactly-admin.php:611
+msgid "until the browser session ends"
+msgstr "bis zum Ende der Browsersitzung"
+
+#: includes/class-tactly-admin.php:612
+msgid "for"
+msgstr "für"
+
+#: includes/class-tactly-admin.php:613
+msgid "days"
+msgstr "Tage"
+
+#: includes/class-tactly-admin.php:618
+msgid "Do not show on pages"
+msgstr "Nicht anzeigen auf Seiten"
+
+#: includes/class-tactly-admin.php:622
+msgid "Show only on pages"
+msgstr "Nur anzeigen auf Seiten"
+
+#: includes/class-tactly-admin.php:623
+msgid "empty = everywhere"
+msgstr "leer = überall"
+
+#: includes/class-tactly-admin.php:626
+msgid "Quiet mode on pages"
+msgstr "Ruhemodus auf Seiten"
+
+#: includes/class-tactly-admin.php:630
+msgid "One mask per line, starting with /. * means any characters: /course/* matches /course/lesson-3 and /course/a/b. To hide the widget on a single page, tick the box in the editor of that page."
+msgstr "Eine Maske pro Zeile, beginnt mit /. * steht für beliebige Zeichen: /course/* passt auf /course/lesson-3 und /course/a/b. Auf einer einzelnen Seite blenden Sie das Widget per Häkchen im Editor dieser Seite aus."
+
+#: includes/class-tactly-admin.php:632
+msgid "Show on desktop"
+msgstr "Auf dem Desktop anzeigen"
+
+#: includes/class-tactly-admin.php:633
+msgid "Show on phones"
+msgstr "Auf Telefonen anzeigen"
+
+#: includes/class-tactly-admin.php:633
+msgid "Phone = screen up to 767 px wide."
+msgstr "Telefon = Bildschirm bis 767 px Breite."
+
+#: includes/class-tactly-admin.php:638
+msgid "6. Analytics and Google Tag Manager"
+msgstr "6. Analytics und Google Tag Manager"
+
+#: includes/class-tactly-admin.php:639
+msgid "Where to send events"
+msgstr "Wohin Ereignisse senden"
+
+#: includes/class-tactly-admin.php:645
+msgid "dataLayer only (Google Tag Manager)"
+msgstr "Nur dataLayer (Google Tag Manager)"
+
+#: includes/class-tactly-admin.php:646
+msgid "dataLayer and directly to Yandex Metrica"
+msgstr "dataLayer und direkt an Yandex Metrica"
+
+#: includes/class-tactly-admin.php:647
+msgid "Yandex Metrica only (site without GTM)"
+msgstr "Nur Yandex Metrica (Website ohne GTM)"
+
+#: includes/class-tactly-admin.php:651
+msgid "If Metrica tags are already set up in GTM, do not turn on direct sending: goals will be counted twice."
+msgstr "Wenn Metrica-Tags bereits in GTM eingerichtet sind, aktivieren Sie das direkte Senden nicht: Ziele werden doppelt gezählt."
+
+#: includes/class-tactly-admin.php:653
+msgid "Yandex Metrica counter number"
+msgstr "Nummer des Yandex-Metrica-Zählers"
+
+#: includes/class-tactly-admin.php:655
+msgid "needed only for direct sending; the Metrica counter itself must be on the site"
+msgstr "nur für das direkte Senden nötig; der Metrica-Zähler selbst muss auf der Website sein"
+
+#: includes/class-tactly-admin.php:658
+msgid "Duplicate old iec_* events"
+msgstr "Alte iec_*-Ereignisse zusätzlich senden"
+
+#: includes/class-tactly-admin.php:658
+msgid "For GTM containers with triggers of the old widget: iec_show, iec_click, iec_error_setting."
+msgstr "Für GTM-Container mit Triggern des alten Widgets: iec_show, iec_click, iec_error_setting."
+
+#: includes/class-tactly-admin.php:659
+msgid "Debug mode (events in the browser console)"
+msgstr "Debug-Modus (Ereignisse in der Browserkonsole)"
+
+#: includes/class-tactly-admin.php:659
+msgid "Also available on any page with ?tactly_debug=1."
+msgstr "Auch auf jeder Seite mit ?tactly_debug=1."
+
+#: includes/class-tactly-admin.php:662
+msgid "Events in dataLayer"
+msgstr "Ereignisse im dataLayer"
+
+#: includes/class-tactly-admin.php:664
+msgid "Goals for Metrica and the GA4 key event"
+msgstr "Ziele für Metrica und das GA4-Schlüsselereignis"
+
+#: includes/class-tactly-admin.php:667
+msgid "Download the GTM import file"
+msgstr "GTM-Importdatei herunterladen"
+
+#: includes/class-tactly-admin.php:668
+msgid "Copy the goal list"
+msgstr "Zielliste kopieren"
+
+#: includes/class-tactly-admin.php:670
+msgid "Import: GTM → Admin → Import container → Merge. After import set the GA4 measurement ID and the Metrica counter number in the two constant variables."
+msgstr "Import: GTM → Verwaltung → Container importieren → Zusammenführen. Danach die GA4-Mess-ID und die Metrica-Zählernummer in den zwei Konstanten-Variablen eintragen."
+
+#: includes/class-tactly-admin.php:682
+msgid "Preview"
+msgstr "Vorschau"
+
+#: includes/class-tactly-admin.php:683
+msgid "Device"
+msgstr "Gerät"
+
+#: includes/class-tactly-admin.php:684
+msgid "Desktop"
+msgstr "Desktop"
+
+#: includes/class-tactly-admin.php:685
+msgid "Phone"
+msgstr "Telefon"
+
+#: includes/class-tactly-admin.php:688
+msgid "Preview language"
+msgstr "Sprache der Vorschau"
+
+#: includes/class-tactly-admin.php:690
+msgid "Widget preview"
+msgstr "Vorschau des Widgets"
+
+#: includes/class-tactly-admin.php:692
+msgid "Quiet mode (as on course pages)"
+msgstr "Ruhemodus (wie auf Kursseiten)"
+
+#: includes/class-tactly-admin.php:693
+msgid "Changes right away as you edit; reaches the site after “Save Changes”."
+msgstr "Ändert sich sofort beim Bearbeiten; auf der Website nach „Änderungen speichern“."
+
+#: includes/class-tactly-admin.php:697
+msgid "About the plugin"
+msgstr "Über das Plugin"
+
+#: includes/class-tactly-admin.php:698
+msgid "Contact, with tact"
+msgstr "Kontakt mit Taktgefühl"
+
+#. translators: %s: developer name with link.
+#: includes/class-tactly-admin.php:703
+msgid "Developer: %s, WordPress webmaster for small businesses."
+msgstr "Entwickler: %s, WordPress-Webmaster für kleine Unternehmen."
+
+#: includes/class-tactly-admin.php:704
+msgid "Vladimir Kalaganov"
+msgstr "Vladimir Kalaganov"
+
+#: includes/class-tactly-admin.php:710
+msgid "Message on Telegram"
+msgstr "In Telegram schreiben"
+
+#: includes/class-tactly-admin.php:712
+msgid "Need a change, another site or help with the setup? Write to me."
+msgstr "Brauchen Sie eine Anpassung, eine weitere Website oder Hilfe bei der Einrichtung? Schreiben Sie mir."
+
+#. translators: 1: version, 2: developer site link.
+#: includes/class-tactly-admin.php:721
+msgid "Tactly %1$s · Development: %2$s"
+msgstr "Tactly %1$s · Entwicklung: %2$s"
+
+#: includes/class-tactly-channels.php:58
+msgid "account name without @"
+msgstr "Kontoname ohne @"
+
+#: includes/class-tactly-channels.php:70
+msgid "page name or ID"
+msgstr "Seitenname oder ID"
+
+#: includes/class-tactly-channels.php:82
+msgid "user or bot without @"
+msgstr "Benutzer oder Bot ohne @"
+
+#: includes/class-tactly-channels.php:88
+msgid "A chat needs a personal account or a bot: a link to a channel opens the channel, not a chat."
+msgstr "Für einen Chat braucht es ein persönliches Konto oder einen Bot: Ein Link zu einem Kanal öffnet den Kanal, keinen Chat."
+
+#: includes/class-tactly-channels.php:95
+msgid "number, digits only"
+msgstr "Nummer, nur Ziffern"
+
+#: includes/class-tactly-channels.php:107
+msgid "community address"
+msgstr "Adresse der Community"
+
+#: includes/class-tactly-channels.php:119
+msgid "number in international format"
+msgstr "Nummer im internationalen Format"
+
+#: includes/class-tactly-channels.php:131
+msgid "email address"
+msgstr "E-Mail-Adresse"
+
+#: includes/class-tactly-channels.php:143
+msgid "account name"
+msgstr "Kontoname"
+
+#: includes/class-tactly-channels.php:153
+msgid "page address"
+msgstr "Seitenadresse"
+
+#: includes/class-tactly-channels.php:163
+msgid "channel name"
+msgstr "Kanalname"
+
+#: includes/class-tactly-channels.php:173
+msgid "group address"
+msgstr "Gruppenadresse"
+
+#: includes/class-tactly-channels.php:183
+msgid "channel handle"
+msgstr "Kanal-Handle"
+
+#: includes/class-tactly-channels.php:193
+msgid "account"
+msgstr "Konto"
+
+#: includes/class-tactly-channels.php:203
+msgid "full address https://…"
+msgstr "vollständige Adresse https://…"
+
+#: includes/class-tactly-meta.php:87 includes/class-tactly-meta.php:121
+msgid "Hide the widget on this page"
+msgstr "Widget auf dieser Seite ausblenden"
+
+#: includes/class-tactly-settings.php:182
+msgid "Settings were reset to defaults."
+msgstr "Die Einstellungen wurden auf Standard zurückgesetzt."
+
+#: includes/class-tactly-settings.php:220
+msgid "Direct sending to Yandex Metrica is on, but the counter number is empty: goals will not be sent."
+msgstr "Das direkte Senden an Yandex Metrica ist aktiv, aber die Zählernummer fehlt: Ziele werden nicht gesendet."
+
+#. translators: 1: channel name, 2: value, 3: expected input.
+#: includes/class-tactly-settings.php:324
+msgid "%1$s: “%2$s” does not look right, expected %3$s. The channel is saved, please check it."
+msgstr "%1$s: „%2$s“ sieht nicht richtig aus, erwartet wird %3$s. Der Kanal ist gespeichert, bitte prüfen."
+
+#. Widget service string
+msgid "Hide widget"
+msgstr "Widget ausblenden"
+
+msgid "Close"
+msgstr "Schließen"
+
+#. Screen reader label of the widget circle
+msgid "Open contact panel"
+msgstr "Kontaktpanel öffnen"
+
+#. Screen reader label of the edge tab
+msgid "Open widget"
+msgstr "Widget öffnen"
+
+msgid "Drag right to collapse"
+msgstr "Nach rechts ziehen zum Einklappen"
+
+msgid "Contact us"
+msgstr "Kontakt"
+
+msgid "opens in a new tab"
+msgstr "öffnet in einem neuen Tab"
+
+#. Channel name
+msgid "VK Messages"
+msgstr "VK Nachrichten"
+
+#. Channel name
+msgid "Telegram channel"
+msgstr "Telegram-Kanal"
+
+#. Channel name
+msgid "Link"
+msgstr "Link"
+
+#. Plugin description
+msgid "A tactful contact button: visitors open a chat with you in Instagram Direct, Messenger, Telegram, WhatsApp and more in one click, and the widget stays out of their way."
+msgstr "Ein taktvoller Kontaktknopf: Besucher öffnen mit einem Klick einen Chat mit Ihnen in Instagram Direct, Messenger, Telegram, WhatsApp und mehr, und das Widget stört nicht."
+

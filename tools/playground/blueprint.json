@@ -1,0 +1,10 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/wp-admin/options-general.php?page=tactly",
+  "preferredVersions": { "php": "8.2", "wp": "latest" },
+  "login": true,
+  "steps": [
+    { "step": "activatePlugin", "pluginPath": "tactly/tactly.php" },
+    { "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; $s = get_option('tactly_settings'); $s['channels'][0]['value']='example.studio'; $s['channels'][1]['value']='examplestudio'; $s['channels'][2]['value']='example_support'; $s['channels'][3]['value']='example.studio'; update_option('tactly_settings', $s); wp_insert_post(array('post_type'=>'page','post_status'=>'publish','post_title'=>'Course lesson','post_name'=>'course')); $p = get_page_by_path('course'); wp_insert_post(array('post_type'=>'page','post_status'=>'publish','post_title'=>'Lesson 3','post_name'=>'lesson-3','post_parent'=>$p->ID)); update_option('permalink_structure','/%postname%/'); flush_rewrite_rules();" }
+  ]
+}
