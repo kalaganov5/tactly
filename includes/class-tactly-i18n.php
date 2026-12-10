@@ -138,6 +138,17 @@ class Tactly_I18n {
 	}
 
 	/**
+	 * Starting widget language: the site language if the plugin has default
+	 * texts for it, English otherwise.
+	 *
+	 * @return string ISO 639-1 code.
+	 */
+	public static function site_language() {
+		$code = strtolower( substr( (string) get_locale(), 0, 2 ) );
+		return isset( self::default_texts()[ $code ] ) ? $code : 'en';
+	}
+
+	/**
 	 * A language record with defaults (or empty fields).
 	 *
 	 * @param string $code ISO 639-1 code.

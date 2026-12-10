@@ -1,11 +1,10 @@
-=== Tactly: tactful contact button for Instagram, Messenger, Telegram and WhatsApp ===
+=== Tactly Contact Button ===
 Contributors: kalaganov5
-Donate link: https://kalaganov5.com/
 Tags: contact button, whatsapp, telegram, messenger, instagram
 Requires at least: 6.0
-Tested up to: 6.9
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -20,7 +19,7 @@ The widget is polite:
 * after 30 seconds the text folds into a small circle, hovering brings it back;
 * the “Hide widget” link moves it to the screen edge, hides it for an hour or until tomorrow;
 * the grip on the pill can be dragged to the right to tuck the widget away;
-* on lesson pages (`/course/*` by default) it is quiet: small and translucent.
+* on pages you choose (for example `/course/*`) it stays quiet: small and translucent.
 
 Features:
 
@@ -33,6 +32,14 @@ Features:
 * Live preview on the settings page, for desktop and phone, in every language.
 
 No personal data and no cookies: the browser stores only whether the widget was folded or hidden.
+
+= Privacy and external services =
+
+The plugin makes no requests to external servers and loads no third-party scripts. Channel buttons are plain links to the services you add (for example t.me or wa.me); they open only when a visitor clicks them. Analytics events are pushed to the `dataLayer` already on your page; Yandex Metrica goals are sent only if you turn them on and your site already runs a Metrica counter.
+
+= Source code =
+
+The full source, issue tracker and development tools are on GitHub: https://github.com/kalaganov5/tactly
 
 == Installation ==
 
@@ -89,6 +96,11 @@ The `tactly:ready` event fires on `document` when the widget is mounted. Example
 * `tactly_post_types` (array $types): post types with the “Hide the widget” checkbox.
 
 == Changelog ==
+
+= 1.0.2 =
+* Plugin renamed to “Tactly Contact Button” for the WordPress.org directory; tested up to WordPress 7.2.
+* New installs start with the site language (Russian, German or English) and no quiet-mode mask.
+* Readme: privacy and external services, link to the source code.
 
 = 1.0.1 =
 * Performance: translated service strings are cached, so the widget config is built without parsing .mo files on every page view.

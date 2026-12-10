@@ -508,7 +508,7 @@ msgid "Widget preview"
 msgstr ""
 
 #: includes/class-tactly-admin.php:692
-msgid "Quiet mode (as on course pages)"
+msgid "Quiet mode"
 msgstr ""
 
 #: includes/class-tactly-admin.php:693

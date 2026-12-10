@@ -685,7 +685,7 @@ class Tactly_Admin {
 							<div class="tactly-preview__frame" id="tactly-frame-wrap">
 								<iframe id="tactly-frame" title="<?php esc_attr_e( 'Widget preview', 'tactly' ); ?>" tabindex="-1"></iframe>
 							</div>
-							<label class="tactly-preview__quiet"><input type="checkbox" id="tactly-preview-quiet" /> <?php esc_html_e( 'Quiet mode (as on course pages)', 'tactly' ); ?></label>
+							<label class="tactly-preview__quiet"><input type="checkbox" id="tactly-preview-quiet" /> <?php esc_html_e( 'Quiet mode', 'tactly' ); ?></label>
 							<p class="description"><?php esc_html_e( 'Changes right away as you edit; reaches the site after “Save Changes”.', 'tactly' ); ?></p>
 						</div>
 

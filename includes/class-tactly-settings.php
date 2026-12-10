@@ -69,7 +69,8 @@ class Tactly_Settings {
 	 * @return array
 	 */
 	public static function defaults() {
-		$settings = array(
+		$site_lang = Tactly_I18n::site_language();
+		$settings  = array(
 			'channels'      => array(
 				array(
 					'id'      => 'c1',
@@ -105,14 +106,13 @@ class Tactly_Settings {
 				),
 			),
 			'languages'     => array(
-				'ru' => Tactly_I18n::blank_language( 'ru' ),
-				'de' => Tactly_I18n::blank_language( 'de' ),
+				$site_lang => Tactly_I18n::blank_language( $site_lang ),
 			),
-			'primary_lang'  => 'ru',
+			'primary_lang'  => $site_lang,
 			'color'         => self::DEFAULT_COLOR,
 			'exclude_paths' => '',
 			'include_paths' => '',
-			'quiet_paths'   => '/course/*',
+			'quiet_paths'   => '',
 			'metrika_id'    => '',
 		);
 

@@ -478,8 +478,8 @@ msgid "Widget preview"
 msgstr "Предпросмотр виджета"
 
 #: includes/class-tactly-admin.php:692
-msgid "Quiet mode (as on course pages)"
-msgstr "Тихий режим (как на страницах курса)"
+msgid "Quiet mode"
+msgstr "Тихий режим"
 
 #: includes/class-tactly-admin.php:693
 msgid "Changes right away as you edit; reaches the site after “Save Changes”."

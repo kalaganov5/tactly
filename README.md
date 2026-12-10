@@ -70,7 +70,7 @@ One visitor action = one `push`. Parameters live in the nested `tactly` object, 
 window.dataLayer.push({ tactly: null });
 window.dataLayer.push({
   event: 'tactly_click',
-  tactly: { channel: 'tg', channel_type: 'chat', place: 'panel', lang: 'de', mode: 'normal', device: 'mobile', version: '1.0.1' }
+  tactly: { channel: 'tg', channel_type: 'chat', place: 'panel', lang: 'de', mode: 'normal', device: 'mobile', version: '1.0.2' }
 });
 ```
 

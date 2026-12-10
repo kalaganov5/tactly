@@ -146,7 +146,7 @@ const T = {
 	'Phone': [ 'Телефон', 'Telefon' ],
 	'Preview language': [ 'Язык предпросмотра', 'Sprache der Vorschau' ],
 	'Widget preview': [ 'Предпросмотр виджета', 'Vorschau des Widgets' ],
-	'Quiet mode (as on course pages)': [ 'Тихий режим (как на страницах курса)', 'Ruhemodus (wie auf Kursseiten)' ],
+	'Quiet mode': [ 'Тихий режим', 'Ruhemodus' ],
 	'Changes right away as you edit; reaches the site after “Save Changes”.': [ 'Меняется сразу при правке полей, на сайт попадает после «Сохранить изменения».', 'Ändert sich sofort beim Bearbeiten; auf der Website nach „Änderungen speichern“.' ],
 	'About the plugin': [ 'О плагине', 'Über das Plugin' ],
 	'Contact, with tact': [ 'Связь без навязчивости', 'Kontakt mit Taktgefühl' ],
