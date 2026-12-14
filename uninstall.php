@@ -13,6 +13,7 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 function tactly_uninstall_site() {
 	delete_option( 'tactly_settings' );
 	delete_option( 'tactly_l10n' );
+	delete_site_transient( 'tactly_release' );
 	delete_post_meta_by_key( '_tactly_hide' );
 }
 

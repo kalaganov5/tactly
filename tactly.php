@@ -3,7 +3,7 @@
  * Plugin Name:       Tactly Contact Button
  * Plugin URI:        https://github.com/kalaganov5/tactly
  * Description:       A tactful contact button: visitors open a chat with you in Instagram Direct, Messenger, Telegram, WhatsApp and more in one click, and the widget stays out of their way.
- * Version:           1.2.0
+ * Version:           1.3.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Vladimir Kalaganov
@@ -12,13 +12,14 @@
  * License URI:       https://opensource.org/licenses/MIT
  * Text Domain:       tactly
  * Domain Path:       /languages
+ * Update URI:        https://github.com/kalaganov5/tactly
  *
  * @package Tactly
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TACTLY_VERSION', '1.2.0' );
+define( 'TACTLY_VERSION', '1.3.0' );
 define( 'TACTLY_FILE', __FILE__ );
 define( 'TACTLY_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TACTLY_URL', plugin_dir_url( __FILE__ ) );
@@ -32,6 +33,7 @@ require_once TACTLY_DIR . 'includes/class-tactly-rules.php';
 require_once TACTLY_DIR . 'includes/class-tactly-config.php';
 require_once TACTLY_DIR . 'includes/class-tactly-frontend.php';
 require_once TACTLY_DIR . 'includes/class-tactly-meta.php';
+require_once TACTLY_DIR . 'includes/class-tactly-updater.php';
 
 if ( is_admin() ) {
 	require_once TACTLY_DIR . 'includes/class-tactly-admin.php';
@@ -56,6 +58,7 @@ function tactly_boot() {
 
 	Tactly_Frontend::init();
 	Tactly_Meta::init();
+	Tactly_Updater::init();
 
 	// Cached service strings are rebuilt after settings or language packs change.
 	add_action( 'upgrader_process_complete', array( 'Tactly_I18n', 'flush_cache' ) );

@@ -83,6 +83,7 @@ const T = {
 	'Font': [ 'Шрифт', 'Schrift' ],
 	'Use the site font': [ 'Шрифт как у сайта', 'Schrift der Website verwenden' ],
 	'Only the font family is taken from the site, sizes stay the same.': [ 'С сайта берётся только гарнитура, размеры остаются свои.', 'Von der Website wird nur die Schriftfamilie übernommen, die Größen bleiben gleich.' ],
+	'Could not rename the update folder.': [ 'Не удалось переименовать папку обновления.', 'Der Update-Ordner konnte nicht umbenannt werden.' ],
 	'Corner of the screen': [ 'Угол экрана', 'Bildschirmecke' ],
 	'Bottom right': [ 'Справа внизу', 'Unten rechts' ],
 	'Bottom left': [ 'Слева внизу', 'Unten links' ],
@@ -267,7 +268,7 @@ const missing = new Set();
 
 for ( const loc of LOCALES ) {
 	let out = `# Tactly ${ loc.team } translation.\n# This file is distributed under the MIT License.\nmsgid ""\nmsgstr ""\n` +
-		`"Project-Id-Version: Tactly 1.2.0\\n"\n"Language: ${ loc.locale }\\n"\n"MIME-Version: 1.0\\n"\n` +
+		`"Project-Id-Version: Tactly 1.3.0\\n"\n"Language: ${ loc.locale }\\n"\n"MIME-Version: 1.0\\n"\n` +
 		`"Content-Type: text/plain; charset=UTF-8\\n"\n"Content-Transfer-Encoding: 8bit\\n"\n"Plural-Forms: ${ loc.plural }\\n"\n"X-Domain: tactly\\n"\n\n`;
 	for ( const e of entries ) {
 		if ( e.msgid === '' ) {

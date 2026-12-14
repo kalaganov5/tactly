@@ -10,7 +10,8 @@
 - Bottom right or bottom left corner, with its own offsets for desktop and phone.
 - Any number of languages: by visitor browser, by page (Polylang / WPML / `<html lang>`), rotated with a fade, or fixed.
 - Analytics: `dataLayer` events for Google Tag Manager, optional direct sending to Google Analytics 4 (`gtag()`) and Yandex Metrica, a GTM container to import.
-- Isolated from theme styles (Shadow DOM, `:host { all: initial }`, px only), one deferred script, no dependencies, no external requests, ~13 KB gzipped.
+- Isolated from theme styles (Shadow DOM, `:host { all: initial }`, px only), one deferred script, no dependencies, no external requests from the widget, ~13 KB gzipped.
+- Updates from GitHub releases in **Dashboard → Updates**, with one-click update and WordPress auto-updates.
 - Settings → Tactly with live preview for desktop and phone.
 
 Requirements: WordPress 6.0+, PHP 7.4+.
@@ -18,6 +19,8 @@ Requirements: WordPress 6.0+, PHP 7.4+.
 ## Install
 
 Download `tactly.zip` from [Releases](../../releases) and upload it in **Plugins → Add New → Upload Plugin**, or clone this repository into `wp-content/plugins/tactly`. Then open **Settings → Tactly**, fill in your channels and save.
+
+Updates: the plugin header has `Update URI: https://github.com/kalaganov5/tactly`, so WordPress takes updates from this repository's releases, never from WordPress.org. Twice a day the plugin reads the latest release tag through the `github.com/…/releases/latest` redirect (no API rate limit) and its `readme.txt`, and offers `tactly.zip` from that release. Turn on **Enable auto-updates** in the Plugins list to install new versions automatically. Each release must have `tactly.zip` attached and a tag like `v1.3.0` that matches the plugin version.
 
 ## Channels
 
@@ -76,7 +79,7 @@ One visitor action = one `push`. Parameters live in the nested `tactly` object, 
 window.dataLayer.push({ tactly: null });
 window.dataLayer.push({
   event: 'tactly_click',
-  tactly: { channel: 'tg', channel_type: 'chat', place: 'panel', lang: 'de', mode: 'normal', device: 'mobile', version: '1.2.0' }
+  tactly: { channel: 'tg', channel_type: 'chat', place: 'panel', lang: 'de', mode: 'normal', device: 'mobile', version: '1.3.0' }
 });
 ```
 
@@ -115,6 +118,7 @@ No personal data: account names, phone numbers and emails never reach `dataLayer
 | `tactly_default_languages` | `array $codes` |
 | `tactly_ui_strings` | `array $strings, string $code` |
 | `tactly_post_types` | `array $types` |
+| `tactly_github_updates` | `bool $enabled` — return `false` to stop update checks on GitHub |
 
 ## Translations
 

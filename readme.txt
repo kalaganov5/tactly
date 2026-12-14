@@ -4,7 +4,7 @@ Tags: contact button, whatsapp, telegram, messenger, instagram
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -35,7 +35,9 @@ No personal data and no cookies: the browser stores only whether the widget was 
 
 = Privacy and external services =
 
-The plugin makes no requests to external servers and loads no third-party scripts. Channel buttons are plain links to the services you add (for example t.me or wa.me); they open only when a visitor clicks them. Analytics events are pushed to the `dataLayer` already on your page. Google Analytics 4 events and Yandex Metrica goals are sent only if you turn them on, and only through the GA4 tag or Metrica counter your site already runs.
+The widget makes no requests to external servers and loads no third-party scripts. Channel buttons are plain links to the services you add (for example t.me or wa.me); they open only when a visitor clicks them. Analytics events are pushed to the `dataLayer` already on your page. Google Analytics 4 events and Yandex Metrica goals are sent only if you turn them on, and only through the GA4 tag or Metrica counter your site already runs.
+
+Updates: twice a day, when WordPress checks for updates, the plugin asks GitHub (github.com and raw.githubusercontent.com) for its latest release. The request carries no site address or personal data. Turn it off with `add_filter( 'tactly_github_updates', '__return_false' );`.
 
 = Source code =
 
@@ -47,11 +49,17 @@ The full source, issue tracker and development tools are on GitHub: https://gith
 2. Activate the plugin.
 3. Open Settings → Tactly, fill in your channels and save.
 
+New versions appear in Dashboard → Updates and in the Plugins list, like for any other plugin. Click “Enable auto-updates” next to Tactly in the Plugins list to install them automatically.
+
 == Frequently Asked Questions ==
 
 = The Telegram button opens my channel, not a chat =
 
 A chat needs a personal account or a bot username. A channel link always opens the channel. Add your channel as the “Telegram channel” profile instead.
+
+= How do updates work without WordPress.org? =
+
+The plugin checks its GitHub releases and offers the update in the usual place, with “View details”, “Update now” and the auto-update toggle. Version 1.3.0 is the first with this check: an older version has to be replaced with the new zip once.
 
 = How do I hide the widget on one page? =
 
@@ -109,6 +117,9 @@ The `tactly:ready` event fires on `document` when the widget is mounted. Example
 * `tactly_post_types` (array $types): post types with the “Hide the widget” checkbox.
 
 == Changelog ==
+
+= 1.3.0 =
+* New: updates from GitHub releases in Dashboard → Updates, with release details, one-click update and WordPress auto-updates. The installed folder name is kept.
 
 = 1.2.0 =
 * New: the widget can sit in the bottom left corner. Settings → Tactly → Look and behaviour → Corner of the screen. Everything is mirrored: the pill, the channel fan, the panel, the grip and the edge tab.
