@@ -25,6 +25,7 @@ class Tactly_Updater {
 	const TRANSIENT = 'tactly_release';
 	const TTL       = 12 * HOUR_IN_SECONDS;
 	const RETRY     = HOUR_IN_SECONDS;
+	const AUTO_FLAG = 'tactly_auto_update_default';
 
 	/**
 	 * Register hooks.
@@ -44,6 +45,36 @@ class Tactly_Updater {
 		add_filter( 'upgrader_source_selection', array( __CLASS__, 'keep_folder' ), 10, 4 );
 		add_action( 'upgrader_process_complete', array( __CLASS__, 'flush' ) );
 		add_action( 'load-update-core.php', array( __CLASS__, 'maybe_flush' ) );
+		add_action( 'admin_init', array( __CLASS__, 'auto_update_default' ) );
+	}
+
+	/**
+	 * Turn on WordPress auto-updates for Tactly once.
+	 *
+	 * Only the first time: the plugin is added to the core list of
+	 * auto-updated plugins and a flag is stored. The toggle in the Plugins
+	 * list keeps working, and a site that turns auto-updates off stays off.
+	 */
+	public static function auto_update_default() {
+		if ( get_site_option( self::AUTO_FLAG ) ) {
+			return;
+		}
+
+		/**
+		 * Filters whether Tactly turns on its own auto-updates once.
+		 *
+		 * @param bool $enabled Default true.
+		 */
+		if ( apply_filters( 'tactly_auto_update_default', true ) ) {
+			$list = (array) get_site_option( 'auto_update_plugins', array() );
+			$file = self::basename();
+			if ( ! in_array( $file, $list, true ) ) {
+				$list[] = $file;
+				update_site_option( 'auto_update_plugins', array_values( array_unique( $list ) ) );
+			}
+		}
+
+		update_site_option( self::AUTO_FLAG, 1 );
 	}
 
 	/**

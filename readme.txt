@@ -4,7 +4,7 @@ Tags: contact button, whatsapp, telegram, messenger, instagram
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.4.0
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -49,7 +49,7 @@ The full source, issue tracker and development tools are on GitHub: https://gith
 2. Activate the plugin.
 3. Open Settings → Tactly, fill in your channels and save.
 
-New versions appear in Dashboard → Updates and in the Plugins list, like for any other plugin. Click “Enable auto-updates” next to Tactly in the Plugins list to install them automatically.
+New versions appear in Dashboard → Updates and in the Plugins list, like for any other plugin. Auto-updates are turned on once by default; turn them off with “Disable auto-updates” next to Tactly in the Plugins list, and they stay off.
 
 == Frequently Asked Questions ==
 
@@ -59,7 +59,7 @@ A chat needs a personal account or a bot username. A channel link always opens t
 
 = How do updates work without WordPress.org? =
 
-The plugin checks its GitHub releases and offers the update in the usual place, with “View details”, “Update now” and the auto-update toggle. Version 1.3.0 is the first with this check: an older version has to be replaced with the new zip once.
+The plugin checks its GitHub releases and offers the update in the usual place, with “View details”, “Update now” and the auto-update toggle. Auto-updates are on by default. Version 1.3.0 is the first with this check: an older version has to be replaced with the new zip once.
 
 = How do I hide the widget on one page? =
 
@@ -101,8 +101,8 @@ The `tactly:ready` event fires on `document` when the widget is mounted. Example
 
 * General: widget on, administrators only (test mode).
 * Channels: list from the catalog, value (name or number, the plugin builds the link), optional button name, on/off, order.
-* Languages and texts: language mode, rotation interval (5–15 s), per language: pill lines (up to 30 characters), panel title and subtitle, caption under chat buttons, title above profiles.
-* Look and behaviour: color (with a contrast warning), site font, offsets for desktop and phone, show delay, icon interval (1–6 s), fold after (0 = never), pulse.
+* Languages and texts: language mode, rotation interval (5–15 s), per language: pill lines (up to 30 characters), panel title and subtitle, caption under chat buttons, title above profiles. Texts are shown exactly as saved: a field left empty stays empty (an empty field of another language takes the primary language text). Leave both pill lines empty to show only the circle.
+* Look and behaviour: color (with a contrast warning), site font, bottom right or bottom left corner, offsets for desktop and phone, show delay, icon interval (1–6 s), fold after (0 = never), pulse.
 * Hiding and where to show: “Hide widget” link and grip, menu items, how long the edge tab is remembered, URL masks, desktop / phone.
 * Analytics: dataLayer / dataLayer and Metrica / Metrica only, counter number, Google Analytics 4 via gtag, debug mode, GTM import file.
 
@@ -117,6 +117,10 @@ The `tactly:ready` event fires on `document` when the widget is mounted. Example
 * `tactly_post_types` (array $types): post types with the “Hide the widget” checkbox.
 
 == Changelog ==
+
+= 1.4.0 =
+* Auto-updates are turned on once by default. Turning them off in the Plugins list is respected.
+* Texts stay as you saved them: an empty field is no longer replaced with a ready text. Both pill lines empty show only the circle.
 
 = 1.3.0 =
 * New: updates from GitHub releases in Dashboard → Updates, with release details, one-click update and WordPress auto-updates. The installed folder name is kept.

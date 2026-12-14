@@ -1,5 +1,5 @@
 /*!
- * Tactly 1.3.0: a tactful contact button.
+ * Tactly 1.4.0: a tactful contact button.
  * (c) Vladimir Kalaganov, https://kalaganov5.com/ · MIT License
  *
  * One file, no dependencies. Custom element <tactly-widget> with Shadow DOM.
@@ -133,6 +133,8 @@
 		'.soc{padding:4px 20px 18px;display:flex;flex-direction:column;gap:10px}',
 		'.rows:empty+.soc{padding-top:16px}',
 		'.sl{font-size:12.5px;line-height:1.3;color:var(--tactly-muted)}',
+		// A text left empty in the settings takes no space.
+		'.l1:empty,.l2:empty,.pt:empty,.ps:empty,.rs:empty,.sl:empty{display:none}',
 		'.sr{display:flex;flex-wrap:wrap;gap:10px}',
 		'.si{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform .15s}',
 		'.si:hover{transform:scale(1.08)}',
@@ -987,7 +989,7 @@
 		} );
 
 		if ( this.panel ) {
-			this.panel.setAttribute( 'aria-label', t.title );
+			this.panel.setAttribute( 'aria-label', t.title || ui.contact || '' );
 			this.pt.textContent = t.title;
 			this.ps.textContent = t.subtitle;
 			this.px.setAttribute( 'aria-label', ui.close );
@@ -1022,6 +1024,12 @@
 		return this.isMobile() ? show.mobile !== false : show.desktop !== false;
 	};
 
+	// Both pill lines left empty: only the circle is shown.
+	Widget.prototype.hasPillText = function () {
+		var t = ( this.lang() || {} ).t || {};
+		return !! ( t.line1 || t.line2 );
+	};
+
 	// The widget sits in the bottom left corner instead of the bottom right one.
 	Widget.prototype.isLeft = function () {
 		return this.cfg.side === 'left';
@@ -1034,7 +1042,7 @@
 		var gone = this.gone();
 		var pos = this.cfg.pos || {};
 		var calm = this.quiet && ! s.hover && ! s.open;
-		var pillOn = ! s.open && ! gone && ( s.menu || s.hover || ( ! s.collapsed && ! this.quiet ) );
+		var pillOn = ! s.open && ! gone && this.hasPillText() && ( s.menu || s.hover || ( ! s.collapsed && ! this.quiet ) );
 
 		t.style.setProperty( '--tactly-b', ( mobile ? pos.mb : pos.db ) + 'px' );
 		t.style.setProperty( '--tactly-r', ( mobile ? pos.mr : pos.dr ) + 'px' );
@@ -1502,7 +1510,7 @@
 	}
 
 	var api = {
-		version: '1.3.0',
+		version: '1.4.0',
 		hide: function () {
 			if ( instance ) {
 				instance.s.apiHidden = true;

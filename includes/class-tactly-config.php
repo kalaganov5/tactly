@@ -116,8 +116,11 @@ class Tactly_Config {
 	}
 
 	/**
-	 * Languages in order, empty fields filled from the primary language,
-	 * with service strings for each language.
+	 * Languages in order, with service strings for each language.
+	 *
+	 * Texts are shown as saved. An empty field of another language takes the
+	 * primary language text; an empty field of the primary language stays
+	 * empty and is not replaced with a ready text.
 	 *
 	 * @param array $settings Settings.
 	 * @return array
@@ -125,7 +128,6 @@ class Tactly_Config {
 	public static function languages( array $settings ) {
 		$primary_code = $settings['primary_lang'];
 		$primary      = isset( $settings['languages'][ $primary_code ] ) ? $settings['languages'][ $primary_code ] : array();
-		$fallback     = Tactly_I18n::blank_language( $primary_code );
 		$out          = array();
 
 		foreach ( $settings['languages'] as $code => $record ) {
@@ -134,9 +136,6 @@ class Tactly_Config {
 				$value = isset( $record[ $field ] ) ? trim( (string) $record[ $field ] ) : '';
 				if ( '' === $value ) {
 					$value = isset( $primary[ $field ] ) ? trim( (string) $primary[ $field ] ) : '';
-				}
-				if ( '' === $value ) {
-					$value = $fallback[ $field ];
 				}
 				$texts[ $field ] = $value;
 			}
