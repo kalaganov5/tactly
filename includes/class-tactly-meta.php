@@ -85,7 +85,8 @@ class Tactly_Meta {
 					'meta'  => TACTLY_META_HIDE,
 					'title' => __( 'Tactly', 'tactly' ),
 					'label' => __( 'Hide the widget on this page', 'tactly' ),
-				)
+				),
+				JSON_HEX_TAG | JSON_HEX_AMP
 			) . ';',
 			'before'
 		);

@@ -424,9 +424,6 @@ class Tactly_I18n {
 			$main = $dir . '/tactly-' . $code . '_' . strtoupper( $code ) . '.mo';
 			$file = in_array( $main, $files, true ) ? $main : reset( $files );
 
-			if ( ! class_exists( 'MO' ) ) {
-				require_once ABSPATH . WPINC . '/pomo/mo.php';
-			}
 			$mo = new MO();
 			if ( $mo->import_from_file( $file ) ) {
 				self::$mo[ $code ] = $mo;

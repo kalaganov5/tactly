@@ -181,7 +181,7 @@ class Tactly_Admin {
 			),
 		);
 
-		wp_add_inline_script( 'tactly-admin', 'window.tactlyAdmin=' . wp_json_encode( $data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . ';', 'before' );
+		wp_add_inline_script( 'tactly-admin', 'window.tactlyAdmin=' . wp_json_encode( $data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );
 	}
 
 	/**
