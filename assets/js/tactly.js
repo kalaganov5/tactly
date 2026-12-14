@@ -1,5 +1,5 @@
 /*!
- * Tactly 1.4.0: a tactful contact button.
+ * Tactly 1.4.1: a tactful contact button.
  * (c) Vladimir Kalaganov, https://kalaganov5.com/ · MIT License
  *
  * One file, no dependencies. Custom element <tactly-widget> with Shadow DOM.
@@ -17,6 +17,7 @@
 	var KEY_STATE = 'tactly_state';
 	var KEY_TAB = 'tactly_tab';
 	var MOBILE_MQ = '(max-width: 767px)';
+	var LEAVE_DELAY = 450; // ms the hover lasts after the cursor leaves the widget
 	var LEGACY = { tactly_view: 'iec_show', tactly_click: 'iec_click', tactly_error: 'iec_error_setting' };
 
 	/* ------------------------------------------------------------------ */
@@ -64,11 +65,13 @@
 		'.is-hover .grip span,.is-drag .grip span,.grip:focus-visible span{opacity:.85}',
 
 		/* hide link */
-		'.hl{position:absolute;top:62px;left:22px;padding:4px 2px;display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:12px;line-height:1.3;color:var(--tactly-muted);opacity:0;pointer-events:none;transition:opacity .2s ease}',
+		'.hl{position:absolute;top:60px;left:18px;padding:6px 6px;display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:12px;line-height:1.3;color:var(--tactly-muted);opacity:0;pointer-events:none;transition:opacity .2s ease}',
 		'.hl span{text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}',
 		'.hl:hover span{color:var(--tactly-text)}',
 		// The link stays while its menu is open: hiding it under the cursor would fire mouseleave and close the menu.
 		'.is-hover:not(.is-drag) .hl,.is-menu .hl,.no-hover .hl,.hl:focus-visible{opacity:1;pointer-events:auto}',
+		// An invisible strip under the pill and circle keeps the hover while the cursor travels down to the link.
+		'.is-hover:not(.is-drag) .w::after,.is-menu .w::after{content:"";position:absolute;left:0;right:0;top:100%;height:34px;z-index:-1;pointer-events:auto}',
 
 		/* hide menu */
 		'.mw{position:absolute;bottom:60px;left:0;padding-bottom:10px;display:none}',
@@ -182,7 +185,7 @@
 		'.is-left:not(.is-pill) .pb{transform:translateX(-24px)}',
 		'.is-left .pill{padding:0 30px 0 44px;border-radius:0 30px 30px 0}',
 		'.is-left .grip{left:auto;right:4px}',
-		'.is-left .hl{left:auto;right:22px}',
+		'.is-left .hl{left:auto;right:18px}',
 		'.is-left .mw{left:auto;right:0}',
 		'.is-left .cs{transform-origin:0 100%}',
 		'.is-left .fan{right:auto;left:-8px;align-items:flex-start}',
@@ -808,18 +811,23 @@
 		w.appendChild( cb );
 
 		this.on( w, 'mouseenter', function () {
+			clearTimeout( self.leaveTimer );
 			if ( self.canHover() ) {
 				self.s.hover = true;
 				self.sync();
 			}
 		} );
+		// A short grace period: a cursor that slips off the widget for a moment does not lose the hide link.
 		this.on( w, 'mouseleave', function () {
 			if ( self.s.dragging ) {
 				return;
 			}
-			self.s.hover = false;
-			self.s.menu = false;
-			self.sync();
+			clearTimeout( self.leaveTimer );
+			self.leaveTimer = setTimeout( function () {
+				self.s.hover = false;
+				self.s.menu = false;
+				self.sync();
+			}, LEAVE_DELAY );
 		} );
 
 		t.appendChild( w );
@@ -1472,6 +1480,7 @@
 
 	Widget.prototype.destroy = function () {
 		var self = this;
+		clearTimeout( this.leaveTimer );
 		Object.keys( this.timers ).forEach( function ( k ) {
 			self.timers[ k ].stop();
 		} );
@@ -1510,7 +1519,7 @@
 	}
 
 	var api = {
-		version: '1.4.0',
+		version: '1.4.1',
 		hide: function () {
 			if ( instance ) {
 				instance.s.apiHidden = true;

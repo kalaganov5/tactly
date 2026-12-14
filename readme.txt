@@ -4,7 +4,7 @@ Tags: contact button, whatsapp, telegram, messenger, instagram
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -117,6 +117,9 @@ The `tactly:ready` event fires on `document` when the widget is mounted. Example
 * `tactly_post_types` (array $types): post types with the “Hide the widget” checkbox.
 
 == Changelog ==
+
+= 1.4.1 =
+* The "Hide widget" link is easier to reach with the mouse: it no longer disappears when the cursor slips off the widget on the way, and its click area is larger.
 
 = 1.4.0 =
 * Auto-updates are turned on once by default. Turning them off in the Plugins list is respected.
