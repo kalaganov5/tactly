@@ -6,7 +6,8 @@
 
 - A pill with text and a circle where channel icons rotate. A click opens a panel; every chat button opens a conversation straight away, not a profile.
 - Profiles (Instagram, Facebook, YouTube, TikTok, X, LinkedIn, Telegram channel, VK, custom links) sit as a row of icons under “Follow us”.
-- Out of the way: folds into a circle after 30 s, quiet mode on pages you choose, a “Hide widget” menu (to the edge, for 1 hour, until tomorrow), a grip you drag to the right, an edge tab.
+- Out of the way: folds into a circle after 30 s, quiet mode on pages you choose, a “Hide widget” menu (to the edge, for 1 hour, until tomorrow), a grip you drag towards the edge, an edge tab.
+- Bottom right or bottom left corner, with its own offsets for desktop and phone.
 - Any number of languages: by visitor browser, by page (Polylang / WPML / `<html lang>`), rotated with a fade, or fixed.
 - Analytics: `dataLayer` events for Google Tag Manager, optional direct sending to Google Analytics 4 (`gtag()`) and Yandex Metrica, a GTM container to import.
 - Isolated from theme styles (Shadow DOM, `:host { all: initial }`, px only), one deferred script, no dependencies, no external requests, ~13 KB gzipped.
@@ -75,7 +76,7 @@ One visitor action = one `push`. Parameters live in the nested `tactly` object, 
 window.dataLayer.push({ tactly: null });
 window.dataLayer.push({
   event: 'tactly_click',
-  tactly: { channel: 'tg', channel_type: 'chat', place: 'panel', lang: 'de', mode: 'normal', device: 'mobile', version: '1.1.2' }
+  tactly: { channel: 'tg', channel_type: 'chat', place: 'panel', lang: 'de', mode: 'normal', device: 'mobile', version: '1.2.0' }
 });
 ```
 

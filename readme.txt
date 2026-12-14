@@ -4,7 +4,7 @@ Tags: contact button, whatsapp, telegram, messenger, instagram
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.2
+Stable tag: 1.2.0
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -12,13 +12,13 @@ Contact, with tact. Visitors open a chat with you in their messenger in one clic
 
 == Description ==
 
-Tactly adds a floating “Any questions?” widget to the bottom right corner of your site. One click opens a panel with your channels, and every chat button opens a conversation with you straight away, not a profile page.
+Tactly adds a floating “Any questions?” widget to the bottom right or bottom left corner of your site. One click opens a panel with your channels, and every chat button opens a conversation with you straight away, not a profile page.
 
 The widget is polite:
 
 * after 30 seconds the text folds into a small circle, hovering brings it back;
 * the “Hide widget” link moves it to the screen edge, hides it for an hour or until tomorrow;
-* the grip on the pill can be dragged to the right to tuck the widget away;
+* the grip on the pill can be dragged towards the screen edge to tuck the widget away;
 * on pages you choose (for example `/course/*`) it stays quiet: small and translucent.
 
 Features:
@@ -82,7 +82,7 @@ The `tactly:ready` event fires on `document` when the widget is mounted. Example
 1. The pill: two short lines and a circle that cycles through your messengers. It folds into a small circle after a while.
 2. Hover the circle and your chat channels fan out: one click opens a conversation, not a profile.
 3. The contact panel: every chat button opens the conversation straight away, profiles sit in a row below.
-4. “Hide widget” moves it to the screen edge, hides it for an hour or until tomorrow. The grip can be dragged to the right.
+4. “Hide widget” moves it to the screen edge, hides it for an hour or until tomorrow. The grip can be dragged towards the edge.
 5. On phones the panel is a bottom sheet with large buttons.
 6. Settings → Tactly: channels from a catalog, drag to reorder, a live preview for desktop and phone.
 7. Any number of languages: by visitor browser, by page (Polylang, WPML), rotated or fixed. Ready texts in 13 languages.
@@ -109,6 +109,9 @@ The `tactly:ready` event fires on `document` when the widget is mounted. Example
 * `tactly_post_types` (array $types): post types with the “Hide the widget” checkbox.
 
 == Changelog ==
+
+= 1.2.0 =
+* New: the widget can sit in the bottom left corner. Settings → Tactly → Look and behaviour → Corner of the screen. Everything is mirrored: the pill, the channel fan, the panel, the grip and the edge tab.
 
 = 1.1.2 =
 * Security hardening: inline admin and editor data is encoded so a translated string can never close the script tag.

@@ -66,6 +66,7 @@ class Tactly_Config {
 			'preview'       => (bool) $preview,
 			'color'         => $settings['color'],
 			'siteFont'      => (bool) $settings['site_font'],
+			'side'          => $settings['side'],
 			'pos'           => array(
 				'db' => (int) $settings['offset_desktop_bottom'],
 				'dr' => (int) $settings['offset_desktop_right'],

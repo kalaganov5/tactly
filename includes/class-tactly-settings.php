@@ -53,6 +53,7 @@ class Tactly_Settings {
 		'lang_mode'        => array( 'visitor', 'page', 'rotate', 'fixed' ),
 		'remember_tab'     => array( 'session', 'days' ),
 		'analytics_target' => array( 'datalayer', 'both', 'metrika' ),
+		'side'             => array( 'right', 'left' ),
 	);
 
 	const DEFAULT_COLOR = '#0F6476';

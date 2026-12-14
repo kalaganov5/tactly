@@ -269,6 +269,7 @@ class Tactly_I18n {
 			'open'      => 'Open contact panel',
 			'expand'    => 'Open widget',
 			'grip'      => 'Drag right to collapse',
+			'grip_left' => 'Drag left to collapse',
 			'contact'   => 'Contact us',
 			'new_tab'   => 'opens in a new tab',
 		);

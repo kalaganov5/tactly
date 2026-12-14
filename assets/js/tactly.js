@@ -1,5 +1,5 @@
 /*!
- * Tactly 1.1.2: a tactful contact button.
+ * Tactly 1.2.0: a tactful contact button.
  * (c) Vladimir Kalaganov, https://kalaganov5.com/ · MIT License
  *
  * One file, no dependencies. Custom element <tactly-widget> with Shadow DOM.
@@ -172,6 +172,27 @@
 		'.is-m .soc{padding:16px 4px 0}',
 		'.is-m .sr{gap:12px}',
 		'.is-m .si{width:44px;height:44px}',
+
+		/* left corner: the same widget, mirrored */
+		'.is-left .w{right:auto;left:var(--tactly-r);flex-direction:row-reverse}',
+		'.is-left.is-gone .w{transform:translateX(-160px)!important}',
+		'.is-left .pb{margin-right:0;margin-left:-30px}',
+		'.is-left:not(.is-pill) .pb{transform:translateX(-24px)}',
+		'.is-left .pill{padding:0 30px 0 44px;border-radius:0 30px 30px 0}',
+		'.is-left .grip{left:auto;right:4px}',
+		'.is-left .hl{left:auto;right:22px}',
+		'.is-left .mw{left:auto;right:0}',
+		'.is-left .cs{transform-origin:0 100%}',
+		'.is-left .fan{right:auto;left:-8px;align-items:flex-start}',
+		'.is-left .fi{flex-direction:row-reverse;margin-right:0;margin-left:6px}',
+		'.is-left .tab{right:auto;left:0;border-radius:0 14px 14px 0;transform:translateX(-110%)}',
+		'.is-left.is-tab .tab{transform:none}',
+		'.is-left .panel{right:auto;left:var(--tactly-r)}',
+		'.is-left.is-m .panel{left:0;right:0}',
+		'.is-left.is-m .pb{margin-right:0;margin-left:-28px}',
+		'.is-left.is-m .pill{padding:0 28px 0 38px;border-radius:0 28px 28px 0}',
+		'.is-left.is-m .grip{left:auto;right:-14px}',
+		'.is-left.is-m .hl{left:auto;right:14px}',
 
 		'@media (prefers-reduced-motion:reduce){.t *,.t *::before,.t *::after{transition-duration:0s!important;transition-delay:0s!important;animation:none!important}}',
 	].join( '' );
@@ -948,8 +969,9 @@
 			this.circle.setAttribute( 'aria-label', this.s.open ? ui.close : ui.open );
 		}
 		if ( this.grip ) {
-			this.grip.setAttribute( 'aria-label', ui.grip );
-			this.grip.setAttribute( 'title', ui.grip );
+			var gripLabel = this.isLeft() && ui.grip_left ? ui.grip_left : ui.grip;
+			this.grip.setAttribute( 'aria-label', gripLabel );
+			this.grip.setAttribute( 'title', gripLabel );
 		}
 		if ( this.hl ) {
 			this.hlText.textContent = ui.hide_link;
@@ -1000,6 +1022,11 @@
 		return this.isMobile() ? show.mobile !== false : show.desktop !== false;
 	};
 
+	// The widget sits in the bottom left corner instead of the bottom right one.
+	Widget.prototype.isLeft = function () {
+		return this.cfg.side === 'left';
+	};
+
 	Widget.prototype.sync = function () {
 		var s = this.s;
 		var t = this.t;
@@ -1026,12 +1053,13 @@
 			'is-ring': !! this.cfg.pulse && ! s.open && ! s.fan && ! calm && ! gone,
 			'is-hover': s.hover,
 			'is-drag': s.dragging,
+			'is-left': this.isLeft(),
 		};
 		Object.keys( cls ).forEach( function ( k ) {
 			t.classList.toggle( k, !! cls[ k ] );
 		} );
 
-		this.w.style.setProperty( 'transform', s.dragging || s.drag ? 'translateX(' + s.drag + 'px)' : 'none' );
+		this.w.style.setProperty( 'transform', s.dragging || s.drag ? 'translateX(' + ( this.isLeft() ? -s.drag : s.drag ) + 'px)' : 'none' );
 
 		this.layers.forEach( function ( ly, i ) {
 			ly.classList.toggle( 'on', ! s.open && i === s.idx );
@@ -1318,7 +1346,8 @@
 			if ( ! self.s.dragging || e.pointerId !== pid ) {
 				return;
 			}
-			var dx = Math.max( 0, e.clientX - startX );
+			// Dragging towards the screen edge folds the widget into the tab.
+			var dx = Math.max( 0, self.isLeft() ? startX - e.clientX : e.clientX - startX );
 			if ( dx > 4 ) {
 				moved = true;
 			}
@@ -1473,7 +1502,7 @@
 	}
 
 	var api = {
-		version: '1.1.2',
+		version: '1.2.0',
 		hide: function () {
 			if ( instance ) {
 				instance.s.apiHidden = true;

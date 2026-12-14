@@ -585,13 +585,28 @@ class Tactly_Admin {
 									<div><?php self::toggle( $s, 'site_font', __( 'Use the site font', 'tactly' ), __( 'Only the font family is taken from the site, sizes stay the same.', 'tactly' ) ); ?></div>
 								</div>
 								<div class="tactly-row">
-									<span><?php esc_html_e( 'Offset bottom / right, desktop', 'tactly' ); ?></span>
+									<span><?php esc_html_e( 'Corner of the screen', 'tactly' ); ?></span>
+									<div>
+										<?php
+										self::radios(
+											$s,
+											'side',
+											array(
+												'right' => array( __( 'Bottom right', 'tactly' ), '' ),
+												'left'  => array( __( 'Bottom left', 'tactly' ), '' ),
+											)
+										);
+										?>
+									</div>
+								</div>
+								<div class="tactly-row">
+									<span><?php esc_html_e( 'Offset bottom / side, desktop', 'tactly' ); ?></span>
 									<div class="tactly-pair">
 										<?php self::number( $s, 'offset_desktop_bottom' ); ?> / <?php self::number( $s, 'offset_desktop_right', 'px' ); ?>
 									</div>
 								</div>
 								<div class="tactly-row">
-									<span><?php esc_html_e( 'Offset bottom / right, phone', 'tactly' ); ?></span>
+									<span><?php esc_html_e( 'Offset bottom / side, phone', 'tactly' ); ?></span>
 									<div class="tactly-pair">
 										<?php self::number( $s, 'offset_mobile_bottom' ); ?> / <?php self::number( $s, 'offset_mobile_right', 'px' ); ?>
 									</div>
