@@ -4,6 +4,8 @@
 
 *Связь без навязчивости · Kontakt mit Taktgefühl*
 
+Plugin page: **[kalaganov5.com/tactly](https://kalaganov5.com/tactly/)** · Download: [latest release](https://github.com/kalaganov5/tactly/releases/latest)
+
 - A pill with text and a circle where channel icons rotate. A click opens a panel; every chat button opens a conversation straight away, not a profile.
 - Profiles (Instagram, Facebook, YouTube, TikTok, X, LinkedIn, Telegram channel, VK, custom links) sit as a row of icons under “Follow us”.
 - Out of the way: folds into a circle after 30 s, quiet mode on pages you choose, a “Hide widget” menu (to the edge, for 1 hour, until tomorrow), a grip you drag towards the edge, an edge tab.
@@ -79,7 +81,7 @@ One visitor action = one `push`. Parameters live in the nested `tactly` object, 
 window.dataLayer.push({ tactly: null });
 window.dataLayer.push({
   event: 'tactly_click',
-  tactly: { channel: 'tg', channel_type: 'chat', place: 'panel', lang: 'de', mode: 'normal', device: 'mobile', version: '1.4.1' }
+  tactly: { channel: 'tg', channel_type: 'chat', place: 'panel', lang: 'de', mode: 'normal', device: 'mobile', version: '1.4.2' }
 });
 ```
 

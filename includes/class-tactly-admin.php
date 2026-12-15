@@ -116,7 +116,7 @@ class Tactly_Admin {
 	}
 
 	/**
-	 * "Developer site" link under the plugin description.
+	 * "Plugin page" and "Developer site" links under the plugin description.
 	 *
 	 * @param array  $meta Row meta.
 	 * @param string $file Plugin file.
@@ -124,6 +124,7 @@ class Tactly_Admin {
 	 */
 	public static function row_meta( $meta, $file ) {
 		if ( plugin_basename( TACTLY_FILE ) === $file ) {
+			$meta[] = sprintf( '<a href="%s" target="_blank" rel="noopener">%s</a>', esc_url( TACTLY_PAGE ), esc_html__( 'Plugin page', 'tactly' ) );
 			$meta[] = sprintf( '<a href="https://kalaganov5.com/" target="_blank" rel="noopener">%s</a>', esc_html__( 'Developer site', 'tactly' ) );
 		}
 		return $meta;
@@ -745,6 +746,7 @@ class Tactly_Admin {
 								?>
 							</p>
 							<p class="tactly-buttons">
+								<a class="button" href="<?php echo esc_url( TACTLY_PAGE ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Plugin page', 'tactly' ); ?></a>
 								<a class="button" href="https://kalaganov5.com/" target="_blank" rel="noopener">kalaganov5.com</a>
 								<a class="button" href="https://t.me/kalaganov5" target="_blank" rel="noopener"><?php esc_html_e( 'Message on Telegram', 'tactly' ); ?></a>
 							</p>

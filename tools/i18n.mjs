@@ -13,6 +13,7 @@ const T = {
 	'Tactly': [ 'Tactly', 'Tactly' ],
 	'Settings': [ 'Настройки', 'Einstellungen' ],
 	'Developer site': [ 'Сайт разработчика', 'Website des Entwicklers' ],
+	'Plugin page': [ 'Страница плагина', 'Plugin-Seite' ],
 	'Reset all Tactly settings to defaults?': [ 'Сбросить все настройки Tactly к стандартным?', 'Alle Tactly-Einstellungen auf Standard zurücksetzen?' ],
 	'Remove the language “%s” and its texts?': [ 'Удалить язык «%s» и его тексты?', 'Die Sprache „%s“ und ihre Texte entfernen?' ],
 	'primary': [ 'основной', 'Hauptsprache' ],
@@ -268,7 +269,7 @@ const missing = new Set();
 
 for ( const loc of LOCALES ) {
 	let out = `# Tactly ${ loc.team } translation.\n# This file is distributed under the MIT License.\nmsgid ""\nmsgstr ""\n` +
-		`"Project-Id-Version: Tactly 1.3.0\\n"\n"Language: ${ loc.locale }\\n"\n"MIME-Version: 1.0\\n"\n` +
+		`"Project-Id-Version: Tactly 1.4.2\\n"\n"Language: ${ loc.locale }\\n"\n"MIME-Version: 1.0\\n"\n` +
 		`"Content-Type: text/plain; charset=UTF-8\\n"\n"Content-Transfer-Encoding: 8bit\\n"\n"Plural-Forms: ${ loc.plural }\\n"\n"X-Domain: tactly\\n"\n\n`;
 	for ( const e of entries ) {
 		if ( e.msgid === '' ) {

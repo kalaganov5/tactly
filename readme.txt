@@ -4,13 +4,15 @@ Tags: contact button, whatsapp, telegram, messenger, instagram
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.1
+Stable tag: 1.4.2
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
 Contact, with tact. Visitors open a chat with you in their messenger in one click, and the button never gets in their way.
 
 == Description ==
+
+Plugin page: [kalaganov5.com/tactly](https://kalaganov5.com/tactly/)
 
 Tactly adds a floating “Any questions?” widget to the bottom right or bottom left corner of your site. One click opens a panel with your channels, and every chat button opens a conversation with you straight away, not a profile page.
 
@@ -117,6 +119,9 @@ The `tactly:ready` event fires on `document` when the widget is mounted. Example
 * `tactly_post_types` (array $types): post types with the “Hide the widget” checkbox.
 
 == Changelog ==
+
+= 1.4.2 =
+* Links to the plugin page kalaganov5.com/tactly in the Plugins list, the About block and the update details.
 
 = 1.4.1 =
 * The "Hide widget" link is easier to reach with the mouse: it no longer disappears when the cursor slips off the widget on the way, and its click area is larger.
